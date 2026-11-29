@@ -1,9 +1,13 @@
 // Website enquiry handler (Vercel Function). Saves the enquiry, then emails it to support@anshiq.co.uk.
 // Settings (Vercel > Project > Settings > Environment Variables), entered by the owner, never in code:
-//   SUPABASE_URL, SUPABASE_SERVICE_KEY   where enquiries are saved (table web_enquiries)
-//   SMTP_USER, SMTP_PASS                 the Zoho mailbox and its app password used to send the notification
+//   SUPABASE_SERVICE_KEY   lets this function save enquiries (table web_enquiries)
+//   SMTP_PASS              the Zoho app password for support@anshiq.co.uk, to send the notification
 //   SMTP_HOST (optional, default smtppro.zoho.uk), NOTIFY_TO (optional, default support@anshiq.co.uk)
 import nodemailer from 'nodemailer'
+
+// not secret: where enquiries are saved and which mailbox sends the notification
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xznpftmmzpwbabqmcsus.supabase.co'
+const SMTP_USER = process.env.SMTP_USER || 'support@anshiq.co.uk'
 
 const LIMITS = { name: 120, email: 200, company: 160, country: 60, businessType: 80, message: 5000, budget: 60, timeframe: 60, contactBy: 40, phone: 40, shop: 160, tills: 40, plan: 40 }
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, (c) => (c === '\n' ? '\n' : ' ')).trim().slice(0, max) : '')
@@ -31,7 +35,7 @@ export default async function handler(req, res) {
   const row = { site, kind, ...e, services }
   let saved = false
   try {
-    const r = await fetch(`${process.env.SUPABASE_URL}/rest/v1/web_enquiries`, {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/web_enquiries`, {
       method: 'POST',
       headers: { apikey: process.env.SUPABASE_SERVICE_KEY, Authorization: `Bearer ${process.env.SUPABASE_SERVICE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify(row),
@@ -41,12 +45,12 @@ export default async function handler(req, res) {
 
   let mailed = false
   try {
-    const t = nodemailer.createTransport({ host: process.env.SMTP_HOST || 'smtppro.zoho.uk', port: 465, secure: true, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } })
+    const t = nodemailer.createTransport({ host: process.env.SMTP_HOST || 'smtppro.zoho.uk', port: 465, secure: true, auth: { user: SMTP_USER, pass: process.env.SMTP_PASS } })
     const lines = [['Site', site], ['Type', kind], ['Name', e.name], ['Email', e.email], ['Phone', e.phone], ['Company', e.company], ['Shop', e.shop], ['Tills', e.tills], ['Plan', e.plan], ['Country', e.country], ['Business type', e.businessType], ['Services', services.join(', ')], ['Budget', e.budget], ['Timeframe', e.timeframe], ['Contact by', e.contactBy]]
       .filter(([, v]) => v)
       .map(([k, v]) => `${k}: ${v}`)
     await t.sendMail({
-      from: `"${site === 'frytill' ? 'FryTill website' : 'Anshiq website'}" <${process.env.SMTP_USER}>`,
+      from: `"${site === 'frytill' ? 'FryTill website' : 'Anshiq website'}" <${SMTP_USER}>`,
       to: process.env.NOTIFY_TO || 'support@anshiq.co.uk',
       replyTo: e.email,
       subject: `New ${kind} enquiry from ${e.name}${e.company || e.shop ? ` (${e.company || e.shop})` : ''}`,
