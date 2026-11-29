@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import Icon from '../../components/Icon.astro'
+---
+<Base title="About" description="Anshiq Technologies is a UK software studio building practical software, automation and digital products for growing businesses.">
+  <PageHero label="About" title="Practical technology for businesses that are busy running themselves." lead="Anshiq Technologies is a UK software studio based in Colchester. We design, build and support software for growing businesses, and we make our own product, FryTill." crumbs={[['/about', 'About']]} />
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <span class="label">Our story</span>
+        <h2>Started on the shop floor, not in a boardroom.</h2>
+        <p>Anshiq began with a simple observation: small businesses run on software that was designed for someone else. Tills that freeze when the signal drops, systems that do not talk to each other, and reports nobody trusts.</p>
+        <p>Our first product, FryTill, was built with fish and chip shop and van owners, around how a busy service actually works. The same approach now shapes everything we do: understand the real problem, build the simplest thing that solves it well, and keep improving it from real use.</p>
+        <p>The name is pronounced “An-shee”. The Q is silent.</p>
+      </div>
+      <div class="grid" style="gap:16px">
+        <a class="card" href="/about/mission-vision"><span class="icon-box"><Icon name="Flag" size={22} /></span><h3>Mission, vision and values</h3><p style="margin:0">What we are here to do and how we behave while doing it.</p></a>
+        <a class="card" href="/about/our-approach"><span class="icon-box"><Icon name="Route" size={22} /></span><h3>Our approach</h3><p style="margin:0">How projects run, from discovery to support.</p></a>
+        <a class="card" href="/work/frytill"><span class="icon-box"><Icon name="Store" size={22} /></span><h3>FryTill</h3><p style="margin:0">Our own product for fish and chip shops and vans.</p></a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

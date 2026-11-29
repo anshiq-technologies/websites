@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'
+import Closing from '../components/Closing.astro'
+import { FAQS, SITE } from '../data/site'
+---
+<Base title="FAQ" faq description="Answers to common questions about FryTill: equipment, offline working, online ordering, pricing and data.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">FAQ</p>
+    <h1>Questions owners ask.</h1>
+    <p class="lead">Can't find your answer? Email <a style="color:#fff" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </div></section>
+  <section class="section"><div class="narrow faq">{FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></section>
+  <Closing />
+</Base>

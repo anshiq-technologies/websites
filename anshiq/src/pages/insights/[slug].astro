@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import { INSIGHTS } from '../../data/site'
+export function getStaticPaths() {
+  return INSIGHTS.map((a) => ({ params: { slug: a.slug }, props: { a } }))
+}
+const { a } = Astro.props as { a: (typeof INSIGHTS)[number] }
+const date = new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+---
+<Base title={a.title} description={a.summary} article={{ title: a.title, date: a.date }}>
+  <section class="page-hero on-dark">
+    <div class="narrow">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights">Insights</a></nav>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">{a.title}</h1>
+      <p class="meta-line">{date} · Anshiq Technologies</p>
+    </div>
+  </section>
+  <article class="section">
+    <div class="narrow prose">
+      <p class="lead" style="color:var(--ink)">{a.summary}</p>
+      {a.body.map((p) => <p>{p}</p>)}
+      <p><a href="/insights">← All insights</a></p>
+    </div>
+  </article>
+  <CtaBand />
+</Base>

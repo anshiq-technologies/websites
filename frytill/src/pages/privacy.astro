@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'
+import { SITE } from '../data/site'
+---
+<Base title="Privacy" description="How FryTill and Anshiq Technologies handle personal data on frytill.com.">
+  <section class="page-hero on-navy"><div class="container"><p class="kicker">Legal</p><h1>Privacy policy</h1><p class="lead">Last updated 29 November 2026.</p></div></section>
+  <section class="section"><div class="narrow prose">
+    <h2>Who we are</h2>
+    <p>frytill.com is run by {SITE.operator} (“we”, “us”), the maker of FryTill and the controller of the personal data described here. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.address ? `, ${SITE.address}` : ''}.</p>
+    <h2>What this website collects</h2>
+    <p><strong>Trial requests and messages.</strong> Your name and email, and anything else you choose to give us: phone number, shop or van name, business type, number of tills, plan and your message.</p>
+    <p><strong>Website visits.</strong> No analytics, advertising or tracking cookies. Our hosting provider keeps short-lived technical logs to run and protect the site.</p>
+    <h2>How we use it</h2>
+    <p>Only to reply to you and, if you ask, to set up your free trial. Our lawful basis is taking steps at your request before a contract, and our legitimate interest in answering enquiries. We never sell your data.</p>
+    <h2>Who processes it for us</h2>
+    <ul><li>Vercel Inc. hosts this website and its form handler.</li><li>Supabase stores form submissions in a database in London, UK.</li><li>Zoho Corporation provides our email (UK data centre).</li></ul>
+    <h2>How long we keep it</h2>
+    <p>Up to 12 months after our last contact, unless you become a FryTill customer, in which case we keep business records for as long as the law requires.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your data, or object to how we use it. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+    <h2>The FryTill app and order pages</h2>
+    <p>Shops' data in the FryTill app, and customers ordering from a shop's order page, are covered by the privacy information inside FryTill and on each shop's order page.</p>
+  </div></section>
+</Base>

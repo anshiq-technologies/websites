@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import Icon from '../../components/Icon.astro'
+import { INSIGHTS } from '../../data/site'
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+---
+<Base title="Insights" description="Practical articles on software, automation and online ordering for business owners.">
+  <PageHero label="Insights" title="Practical notes for business owners." lead="Plain-English articles on software, automation and running a business online." crumbs={[['/insights', 'Insights']]} />
+  <section class="section">
+    <div class="container grid g3">
+      {INSIGHTS.map((a) => (
+        <a class="card" href={`/insights/${a.slug}`}>
+          <span class="label" style="margin:0">{fmt(a.date)}</span>
+          <h3>{a.title}</h3><p>{a.summary}</p>
+          <span class="link-arrow">Read <Icon name="ArrowRight" size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

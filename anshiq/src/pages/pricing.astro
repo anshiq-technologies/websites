@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import CtaBand from '../components/CtaBand.astro'
+import Icon from '../components/Icon.astro'
+import { PRICING } from '../data/site'
+const principles = [
+  ['MessagesSquare', 'Free first call', 'We talk through what you need and tell you honestly whether we are the right fit.'],
+  ['FileText', 'Written quote', 'Scope, assumptions, deliverables, exclusions and price in writing before any work starts.'],
+  ['Milestone', 'Milestone billing', 'Pay a deposit, then in stages as work is delivered and accepted.'],
+  ['GitPullRequest', 'Change control', 'Any change to scope, time or price is agreed in writing first.'],
+]
+---
+<Base title="Pricing" description="Starting prices for discovery, automation, websites, dashboards, custom platforms and support from Anshiq Technologies.">
+  <PageHero label="Pricing" title="Clear starting prices. Fixed quotes before work starts." lead="Every project is different, so these are starting prices. After a free call you get a written, fixed quote or a milestone plan, never a surprise invoice." crumbs={[['/pricing', 'Pricing']]} />
+  <section class="section">
+    <div class="container grid g3">
+      {PRICING.map((p) => (
+        <article class="price-card">
+          <h3 style="margin-bottom:14px">{p.name}</h3>
+          <span class="from">From</span>
+          <div><span class="amount">{p.from}</span> <span class="unit">{p.unit}</span></div>
+          <p class="meta">{p.time}</p>
+          <p class="muted">{p.text}</p>
+          <ul class="ticks">{p.points.map((x) => <li><Icon name="Check" size={18} />{x}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="container muted" style="margin-top:24px; font-size:.95rem">Prices are starting points in pounds sterling. Third-party costs such as licences, hosting and paid services are quoted separately.</p>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <span class="label">How pricing works</span>
+      <h2>No guesswork, no surprises.</h2>
+      <div class="grid g4" style="margin-top:32px">
+        {principles.map(([i, t, d]) => <div class="card"><span class="icon-box"><Icon name={i as any} size={22} /></span><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
+      </div>
+      <p style="margin-top:32px">Looking for FryTill pricing? <a href="https://www.frytill.com/pricing">See FryTill plans</a>.</p>
+    </div>
+  </section>
+  <CtaBand title="Get a fixed quote." text="Tell us what you need and we'll come back with a clear scope and price." />
+</Base>

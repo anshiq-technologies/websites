@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'
+import { SITE } from '../data/site'
+---
+<Base title="Accessibility" description="Accessibility statement for the Anshiq Technologies website.">
+  <section class="page-hero on-navy"><div class="container"><p class="kicker">Legal</p><h1>Accessibility statement</h1><p class="lead">Last updated 29 November 2026.</p></div></section>
+  <section class="section"><div class="narrow prose">
+    <p>We want everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+    <h2>What we've done</h2>
+    <ul>
+      <li>Text and colours chosen for readable contrast</li>
+      <li>Works with keyboard only, with a visible focus outline and a “skip to content” link</li>
+      <li>Headings, labels and landmarks for screen readers</li>
+      <li>Pages that resize and reflow on phones and when zoomed</li>
+      <li>No auto-playing media and no time limits</li>
+    </ul>
+    <h2>Tell us about a problem</h2>
+    <p>If something on this website is hard to use, please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll fix it or give you the information another way.</p>
+  </div></section>
+</Base>

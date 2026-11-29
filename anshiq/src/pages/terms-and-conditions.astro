@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import { SITE } from '../data/site'
+---
+<Base title="Terms and conditions" description="Terms of use for the Anshiq Technologies website.">
+  <PageHero label="Legal" title="Website terms of use" lead="Last updated 29 November 2026." />
+  <section class="section"><div class="narrow prose">
+    <h2>About us</h2>
+    <p>This website is operated by {SITE.operator}{SITE.address ? `, ${SITE.address}` : `, ${SITE.town}`}. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <h2>Using this website</h2>
+    <p>You may use this website to learn about our services and to contact us. Please don't misuse it, for example by trying to gain unauthorised access, sending spam through our forms, or copying content for commercial use without permission.</p>
+    <h2>Information on this website</h2>
+    <p>We aim to keep information accurate and up to date, but it is general information, not professional advice. Prices shown are starting prices and are not offers. Any work we do is governed by a separate written agreement, which takes priority over anything on this website.</p>
+    <h2>Intellectual property</h2>
+    <p>Content on this website, including text, design and the Anshiq and FryTill names and logos, belongs to us unless stated otherwise.</p>
+    <h2>Links</h2>
+    <p>We are not responsible for the content of other websites we link to.</p>
+    <h2>Liability</h2>
+    <p>Nothing in these terms limits liability that cannot be limited by law. Otherwise, we are not liable for loss arising from use of this website.</p>
+    <h2>Law</h2>
+    <p>These terms are governed by the law of England and Wales, and the courts of England and Wales have jurisdiction.</p>
+  </div></section>
+</Base>

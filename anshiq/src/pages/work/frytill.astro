@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import Icon from '../../components/Icon.astro'
+const built = [
+  ['WifiOff', 'Offline-first', 'Every till keeps taking orders without internet and syncs when the connection returns.'],
+  ['RefreshCw', 'Real-time sync', 'Tills, kitchen screens and phones stay in step through a cloud database.'],
+  ['Smartphone', 'Android app', 'A native app with Bluetooth receipt printing and automatic over-the-air updates.'],
+  ['ShoppingCart', 'Online ordering', 'A fast ordering page for each shop, with opening times, allergen and food-hygiene information.'],
+  ['MessageCircle', 'WhatsApp', 'Order links, ready-made replies and order receipts customers can save to their chat.'],
+  ['ChartColumn', 'Reporting', 'Takings, VAT and best sellers, plus measured forecasting of busy nights.'],
+]
+---
+<Base title="FryTill" description="FryTill, the till and online ordering system for fish and chip shops and vans, designed and built by Anshiq Technologies.">
+  <PageHero label="Work · Product" title="FryTill: built for the Friday night queue." lead="How we designed and built a till and online ordering system with fish and chip shop and van owners." crumbs={[['/work', 'Work'], ['/work/frytill', 'FryTill']]} />
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <span class="label">The problem</span>
+        <h2 style="font-size:1.7rem">Generic tills don't fit a chippy.</h2>
+        <p>Fish and chip shops and vans have a service unlike most restaurants: short, intense peaks, food cooked to order in batches, customers waiting at the counter, and, for vans, a different location every night, often with poor mobile signal.</p>
+        <p>General-purpose tills assume a steady connection and table service. Online ordering platforms take a commission on every order. Owners told us they wanted something simpler, faster and fairer.</p>
+        <span class="label" style="margin-top:36px">What we built</span>
+        <h2 style="font-size:1.7rem">A complete system that runs on tablets and phones.</h2>
+        <p>FryTill takes orders on any tablet or phone, sends them to a kitchen screen with running cook-now totals, keeps a waiting list in the order customers expect their food, and gives every shop its own commission-free ordering page.</p>
+        <span class="label" style="margin-top:36px">How we worked</span>
+        <h2 style="font-size:1.7rem">Small releases, real feedback.</h2>
+        <p>FryTill is developed in short releases tested in real services. Changes are checked automatically before they go live, and Android tablets update themselves overnight, so shops always have the latest version without reinstalling.</p>
+      </div>
+      <aside class="panel">
+        <span class="label">At a glance</span>
+        <ul class="ticks">
+          <li><Icon name="Check" size={18} />Sector: hospitality and food</li>
+          <li><Icon name="Check" size={18} />Platforms: web, Android, iPad</li>
+          <li><Icon name="Check" size={18} />Stack: TypeScript, React, PostgreSQL, Capacitor</li>
+          <li><Icon name="Check" size={18} />Services: product design, mobile, cloud, data</li>
+        </ul>
+        <a class="btn btn-primary" href="https://www.frytill.com">Visit frytill.com</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <span class="label">Screens</span>
+      <h2>FryTill in use.</h2>
+      <p class="muted" style="margin-bottom:28px">Real FryTill screens, shown with made-up demo orders.</p>
+      <div class="shot-strip">
+        <figure><img src="/shots/order.webp" alt="FryTill New Order screen" loading="lazy" /><figcaption>Taking an order</figcaption></figure>
+        <figure><img src="/shots/kitchen.webp" alt="FryTill kitchen screen" loading="lazy" /><figcaption>Kitchen screen</figcaption></figure>
+        <figure><img src="/shots/waiting.webp" alt="FryTill waiting orders" loading="lazy" /><figcaption>Waiting list</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <span class="label">Under the hood</span>
+      <h2>What makes it work.</h2>
+      <div class="grid g3" style="margin-top:32px">
+        {built.map(([i, t, d]) => <div class="card"><span class="icon-box"><Icon name={i as any} size={22} /></span><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Have a business problem like this?" text="We build the same way for clients: with the people who'll use it, in small, tested steps." />
+</Base>

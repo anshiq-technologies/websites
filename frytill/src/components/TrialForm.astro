@@ -1,0 +1,65 @@
+---
+interface Props { kind: 'trial' | 'contact' }
+const { kind } = Astro.props
+---
+<form class="form" id="enquiry" data-kind={kind} novalidate>
+  <div class="row2">
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120" /></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+  </div>
+  {kind === 'trial' ? (
+    <>
+      <div class="row2">
+        <div class="field"><label for="shop">Shop or van name</label><input id="shop" name="shop" autocomplete="organization" required maxlength="160" /></div>
+        <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="businessType">Type of business</label><select id="businessType" name="businessType"><option>Fish and chip shop</option><option>Fish and chip van</option><option>Shop and van</option><option>Other takeaway</option></select></div>
+        <div class="field"><label for="tills">How many tills?</label><select id="tills" name="tills"><option>1</option><option>2–3</option><option>4 or more</option><option>Not sure</option></select></div>
+      </div>
+      <div class="field"><label for="plan">Plan you're interested in</label><select id="plan" name="plan"><option value="Not sure">Not sure yet</option><option value="Starter">Starter (£39 / month)</option><option value="Standard">Standard (£59 / month)</option><option value="Pro">Pro (£89 / month)</option></select></div>
+      <div class="field"><label for="message">Anything we should know? <span class="hint">(optional)</span></label><textarea id="message" name="message" maxlength="3000" placeholder="For example: your current till, or when you'd like to start."></textarea></div>
+    </>
+  ) : (
+    <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000"></textarea></div>
+  )}
+  <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+  <label class="check"><input type="checkbox" name="consent" required /> <span>I agree that FryTill may use these details to reply{kind === 'trial' ? ' and set up my trial' : ''}, as described in the <a href="/privacy">privacy policy</a>.</span></label>
+  <div class="form-msg" role="status" aria-live="polite"></div>
+  <div><button class="btn btn-gold" type="submit">{kind === 'trial' ? 'Request my free trial' : 'Send message'}</button></div>
+</form>
+<script>
+  const form = document.getElementById('enquiry') as HTMLFormElement | null
+  if (form) {
+    const plan = new URLSearchParams(location.search).get('plan')
+    const sel = form.querySelector('#plan') as HTMLSelectElement | null
+    if (plan && sel) sel.value = plan[0].toUpperCase() + plan.slice(1)
+    const msg = form.querySelector('.form-msg') as HTMLElement
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement
+    const label = button.textContent
+    const show = (ok: boolean, text: string) => { msg.className = `form-msg ${ok ? 'ok' : 'err'}`; msg.textContent = text }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const missing = [...form.querySelectorAll<HTMLInputElement>('[required]')].filter((el) => (el.type === 'checkbox' ? !el.checked : !el.value.trim()))
+      if (missing.length) { show(false, 'Please fill in the required fields and tick the privacy box.'); missing[0].focus(); return }
+      const data = new FormData(form)
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get('email')))) { show(false, 'Please enter a valid email address.'); return }
+      const body: Record<string, unknown> = Object.fromEntries([...data.entries()].filter(([k]) => k !== 'consent'))
+      body.kind = form.dataset.kind
+      body.site = 'frytill'
+      button.disabled = true
+      button.textContent = 'Sending…'
+      try {
+        const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        if (!r.ok) throw new Error()
+        form.reset()
+        show(true, form.dataset.kind === 'trial' ? 'Thank you! We will email you to set up your free trial.' : 'Thank you. We will reply by email.')
+      } catch {
+        show(false, 'Sorry, that did not send. Please email support@anshiq.co.uk instead.')
+      } finally {
+        button.disabled = false
+        button.textContent = label
+      }
+    })
+  }
+</script>

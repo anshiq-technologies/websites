@@ -1,0 +1,11 @@
+---
+// A real FryTill screenshot (taken from FryTill running with made-up demo orders). phone = shown in a phone frame.
+interface Props { src: string; alt: string; caption?: string; phone?: boolean; eager?: boolean }
+const { src, alt, caption, phone = false, eager = false } = Astro.props
+---
+<figure class={phone ? 'phone-shot' : 'screen-shot'}>
+  <div class={phone ? 'phone-frame' : 'shot'}>
+    <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  {caption && <figcaption class="shot-cap">{caption}</figcaption>}
+</figure>

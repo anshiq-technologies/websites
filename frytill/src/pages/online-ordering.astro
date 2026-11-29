@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import Shot from '../components/Shot.astro'
+import Closing from '../components/Closing.astro'
+const points = [
+  ['Link', 'Your own link and QR code', 'A short link and a printable QR poster for the counter, the van window and flyers.'],
+  ['Clock', 'Your times, your control', 'Set opening times for the week. Open or close online ordering with one tap.'],
+  ['Ban', 'Sold out? Say so', 'Mark an item as sold out on the till and customers see it on your order page straight away.'],
+  ['ShieldCheck', 'Allergens and hygiene rating', 'Allergen information and your food hygiene rating shown on your page.'],
+  ['MessageCircle', 'WhatsApp ready', 'Ready-made WhatsApp replies with your link, and customers can save their order receipt to their own chat.'],
+  ['BellRing', 'Straight to the till', 'Online orders appear on every till and the kitchen screen, in time order with walk-ups.'],
+]
+---
+<Base title="Online ordering" image="/og/online.png" description="Commission-free online ordering for fish and chip shops and vans: your own order page, QR code and WhatsApp link, straight to your till.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">Online ordering</p>
+    <h1>Your own order page. No commission, ever.</h1>
+    <p class="lead">Customers order for collection from your link, QR code, WhatsApp or Facebook. Orders go straight to your till and kitchen screen.</p>
+  </div></section>
+  <section class="section">
+    <div class="container show">
+      <div>
+        <h2>Simple for customers.</h2>
+        <p class="lead">No app to download and no account to create. They pick their food, choose a collection time, give their name and number, and they're done. They pay when they collect.</p>
+      </div>
+      <Shot phone src="/shots/online.webp" alt="A FryTill customer order page on a phone" />
+    </div>
+  </section>
+  <section class="section cream">
+    <div class="container grid g3">
+      {points.map(([i, t, d]) => <div class="feature"><span class="badge"><Icon name={i as any} size={24} /></span><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow">
+      <h2>Why your own page matters</h2>
+      <p class="lead">Delivery marketplaces are good at finding new customers, but they charge on every order. Your regulars already know you. Give them a quick, direct way to order and keep the full value of every order.</p>
+      <p class="muted">Many shops use both: a marketplace for new customers, and their own FryTill page for regulars, with a QR code at the counter.</p>
+    </div>
+  </section>
+  <Closing />
+</Base>

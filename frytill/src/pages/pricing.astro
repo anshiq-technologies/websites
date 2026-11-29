@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import Closing from '../components/Closing.astro'
+import { PLANS, ALL_PLANS, FAQS } from '../data/site'
+const rows: [string, boolean, boolean, boolean][] = [
+  ['Online ordering page, QR poster and WhatsApp texts', true, true, true],
+  ['Works offline, cloud backup', true, true, true],
+  ['Waiting list, collection times, cooking alarms', true, true, true],
+  ['Receipt printing', true, true, true],
+  ['Owner PIN and staff mode', true, true, true],
+  ['End of Day report', true, true, true],
+  ['Kitchen screen', false, true, true],
+  ['Customers list with order history', false, true, true],
+  ['Reports, VAT and accountant spreadsheet', false, true, true],
+  ['Busy-night forecast', false, true, true],
+  ['Business phone Inbox (calls, texts, WhatsApp)', false, false, true],
+  ['Priority support', false, false, true],
+]
+const priceFaqs = FAQS.filter((f) => /contract|commission|change plan|customers pay/i.test(f.q))
+---
+<Base title="Pricing" image="/og/pricing.png" description="FryTill pricing: Starter £39, Standard £59, Pro £89 a month. No commission, no contract, free set-up and a 14-day free trial.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">Pricing</p>
+    <h1>One flat monthly price. No commission.</h1>
+    <p class="lead">Every plan includes your own online ordering page, free set-up and a 14-day free trial with every feature. Cancel any time.</p>
+  </div></section>
+
+  <section class="section cream">
+    <div class="container" style="text-align:center">
+      <div class="billing-toggle" role="group" aria-label="Billing period">
+        <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-period="yearly" aria-pressed="false">Yearly · 2 months free</button>
+      </div>
+    </div>
+    <div class="container plans">
+      {PLANS.map((p) => (
+        <div class={`plan ${p.popular ? 'popular' : ''}`}>
+          {p.popular && <span class="tag">Most popular</span>}
+          <h3>{p.name}</h3><p class="for">{p.for}</p>
+          <div><span class="price" data-monthly={`£${p.monthly}`} data-yearly={`£${p.yearly}`}>£{p.monthly}</span> <span class="per" data-monthly="/ month" data-yearly="/ year">/ month</span></div>
+          <p class="note" data-monthly={p.tills} data-yearly={`${p.tills} · works out £${(p.yearly / 12).toFixed(2)} a month`}>{p.tills}</p>
+          <a class={`btn ${p.popular ? 'btn-navy' : 'btn-outline'}`} href={`/free-trial?plan=${p.id}`}>Start free trial</a>
+          <ul class="ticks">{p.features.map((f) => <li><Icon name="Check" size={18} />{f}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="container grid g4 everyplan">
+      {ALL_PLANS.map(([i, t, d]) => <div style="display:flex; gap:12px"><Icon name={i as any} size={24} /><div><strong>{t}</strong><p class="muted" style="margin:0; font-size:.95rem">{d}</p></div></div>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align:center">Compare plans</h2>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead><tr><th scope="col">Feature</th>{PLANS.map((p) => <th scope="col">{p.name}</th>)}</tr></thead>
+          <tbody>
+            <tr><td>Tills</td>{PLANS.map((p) => <td>{p.tills.replace(' tills', '').replace(' till', '')}</td>)}</tr>
+            {rows.map(([name, ...on]) => <tr><td>{name}</td>{on.map((y) => <td>{y ? <span class="yes"><Icon name="Check" size={20} /><span class="skip">Included</span></span> : <span class="no">—<span class="skip">Not included</span></span>}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:18px; font-size:.95rem">Prices in pounds sterling. Hardware such as tablets and receipt printers is not included; we're happy to recommend models that work well.</p>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="narrow faq">
+      <h2 style="text-align:center">Pricing questions</h2>
+      {priceFaqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+  <Closing />
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.billing-toggle button')
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const period = b.dataset.period as 'monthly' | 'yearly'
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+      document.querySelectorAll<HTMLElement>('[data-monthly]').forEach((el) => { el.textContent = el.dataset[period] ?? '' })
+    }))
+  </script>
+</Base>

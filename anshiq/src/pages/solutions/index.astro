@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import Icon from '../../components/Icon.astro'
+import { SOLUTIONS } from '../../data/site'
+---
+<Base title="Solutions" description="Digital transformation, business process automation, enterprise applications and data intelligence.">
+  <PageHero label="Solutions" title="Outcomes, not technology lists." lead="Most projects combine several services. These are the results we most often help businesses reach." crumbs={[['/solutions', 'Solutions']]} />
+  <section class="section">
+    <div class="container grid g2">
+      {SOLUTIONS.map((s) => (
+        <a class="card" href={`/solutions/${s.slug}`}>
+          <span class="emoji-box" aria-hidden="true">{s.emoji}</span>
+          <h3>{s.name}</h3><p>{s.short}</p>
+          <span class="link-arrow">Learn more <Icon name="ArrowRight" size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

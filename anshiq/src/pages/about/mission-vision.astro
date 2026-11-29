@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import Icon from '../../components/Icon.astro'
+const values = [
+  ['BadgeCheck', 'Honesty', 'We say what we know, what we do not, and what something will really cost. No invented claims, ever.'],
+  ['Eye', 'Clarity', 'Plain English, written scopes and visible progress. You always know where things stand.'],
+  ['Gem', 'Quality', 'Tested, documented, maintainable work that still makes sense a year later.'],
+  ['Lock', 'Respect for data', 'Collect only what is needed, protect it properly, and delete it when it is no longer needed.'],
+  ['Users', 'Built with users', 'The people who use the software help shape it.'],
+  ['TrendingUp', 'Continuous improvement', 'Launch is the start. We measure, learn and improve.'],
+]
+---
+<Base title="Mission, vision and values" description="The mission, vision and values of Anshiq Technologies.">
+  <PageHero label="About" title="Mission, vision and values." crumbs={[['/about', 'About'], ['/about/mission-vision', 'Mission and values']]} />
+  <section class="section">
+    <div class="container grid g2">
+      <div class="panel"><span class="label">Mission</span><h2 style="font-size:1.6rem">Make dependable, useful technology practical for every growing business.</h2></div>
+      <div class="panel"><span class="label">Vision</span><h2 style="font-size:1.6rem">Businesses of every size running on software that fits them, not the other way round.</h2></div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <span class="label">Values</span>
+      <h2>How we work, every day.</h2>
+      <div class="grid g3" style="margin-top:32px">
+        {values.map(([i, t, d]) => <div class="card"><span class="icon-box"><Icon name={i as any} size={22} /></span><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

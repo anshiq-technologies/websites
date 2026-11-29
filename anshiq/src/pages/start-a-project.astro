@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import EnquiryForm from '../components/EnquiryForm.astro'
+import Icon from '../components/Icon.astro'
+import { SITE } from '../data/site'
+---
+<Base title="Start a project" description="Tell Anshiq Technologies about your project and get honest advice on the best next step.">
+  <PageHero label="Start a project" title="Tell us what you want to build or fix." lead="A few details help us give a useful answer. We'll reply by email with honest advice and, if we're a good fit, a suggested next step." crumbs={[['/start-a-project', 'Start a project']]} />
+  <section class="section">
+    <div class="container split">
+      <div><EnquiryForm kind="project" /></div>
+      <aside class="panel">
+        <span class="label">What happens next</span>
+        <ul class="ticks">
+          <li><Icon name="Mail" size={18} />We read your enquiry and reply by email.</li>
+          <li><Icon name="Phone" size={18} />If it helps, we arrange a free call.</li>
+          <li><Icon name="FileText" size={18} />You get a written scope and price, or a proposal for discovery.</li>
+          <li><Icon name="ShieldCheck" size={18} />Your details are only used to reply. See our <a href="/privacy-policy">privacy policy</a>.</li>
+        </ul>
+        <p class="muted" style="margin:16px 0 0">Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </aside>
+    </div>
+  </section>
+</Base>

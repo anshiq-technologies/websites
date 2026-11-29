@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import TrialForm from '../components/TrialForm.astro'
+---
+<Base title="Start your free trial" description="Try FryTill free for 14 days. We set up your menu for you. No card, no contract.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">Free trial</p>
+    <h1>Try FryTill free for 14 days.</h1>
+    <p class="lead">Tell us about your shop or van. We'll set up your menu and email you your login.</p>
+  </div></section>
+  <section class="section">
+    <div class="container split">
+      <TrialForm kind="trial" />
+      <aside class="side">
+        <h3>What you get</h3>
+        <ul class="ticks">
+          <li><Icon name="Check" size={18} />Every feature for 14 days</li>
+          <li><Icon name="Check" size={18} />Your menu, prices and photos set up for you</li>
+          <li><Icon name="Check" size={18} />Your own online ordering page and QR poster</li>
+          <li><Icon name="Check" size={18} />Help getting your tablets ready</li>
+          <li><Icon name="Check" size={18} />No card needed, nothing to cancel</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

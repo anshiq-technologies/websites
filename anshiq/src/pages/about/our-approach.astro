@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import Icon from '../../components/Icon.astro'
+import { PROCESS } from '../../data/site'
+const standards = [
+  'A named owner, written scope, assumptions, risks and timeline on every project',
+  'Version control, code review and documented release steps',
+  'Secrets kept out of code, least-privilege access',
+  'Separate test and live environments where the risk calls for it',
+  'Automated tests on the important paths, plus manual and accessibility checks',
+  'Backups that are restore-tested, not just created',
+  'Source code, deployment notes and user guides handed over as agreed',
+  'Sign-off against acceptance criteria agreed up front',
+]
+const commercial = [
+  'Paid discovery whenever there is real uncertainty',
+  'Fixed prices only for tightly defined work',
+  'Milestone billing, never long periods of unbilled work',
+  'Written change requests for any change to scope, time or price',
+  'Clear exclusions: content, licences, hosting and third-party costs',
+]
+---
+<Base title="Our approach" description="How Anshiq Technologies runs projects: discover, design, develop, deliver and evolve, with clear quality and commercial standards.">
+  <PageHero label="About" title="Our approach." lead="A clear process, written standards and a decision point at every stage." crumbs={[['/about', 'About'], ['/about/our-approach', 'Our approach']]} />
+  <section class="section dark on-dark">
+    <div class="container">
+      <div class="steps">
+        {PROCESS.map((s) => <div class="step"><span class="n">{s.n}</span><h3>{s.name}</h3><p class="muted" style="margin:0">{s.text}</p><small>{s.out}</small></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid g2">
+      <div><span class="label">Delivery standards</span><h2 style="font-size:1.7rem">What every project gets.</h2>
+        <ul class="ticks">{standards.map((s) => <li><Icon name="Check" size={18} />{s}</li>)}</ul></div>
+      <div><span class="label">Commercial principles</span><h2 style="font-size:1.7rem">How we keep projects fair.</h2>
+        <ul class="ticks">{commercial.map((s) => <li><Icon name="Check" size={18} />{s}</li>)}</ul></div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

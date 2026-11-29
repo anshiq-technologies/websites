@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro'
+interface Props { title?: string; text?: string }
+const { title = "Let's build what's next.", text = 'Tell us what you are trying to fix or build. We will reply with honest advice on the best next step.' } = Astro.props
+---
+<section class="cta-band section-sm">
+  <div class="container row">
+    <div>
+      <h2 style="margin-bottom:6px">{title}</h2>
+      <p style="margin:0; color:#dbe6ff; max-width: 60ch">{text}</p>
+    </div>
+    <a class="btn" href="/start-a-project">Start a project <Icon name="ArrowRight" size={18} /></a>
+  </div>
+</section>

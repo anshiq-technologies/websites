@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import Shot from '../components/Shot.astro'
+import Closing from '../components/Closing.astro'
+import { FEATURES } from '../data/site'
+---
+<Base title="Features" description="Every FryTill feature: fast till, kitchen screen, waiting list, online ordering, WhatsApp, offline working, receipt printing, owner area and reports.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">Features</p>
+    <h1>Everything a chippy needs. Nothing it doesn't.</h1>
+    <p class="lead">One system for the counter, the fryer, the phone and online orders, on the tablets and phones you already have.</p>
+  </div></section>
+
+  <section class="section">
+    <div class="container grid g3">
+      {FEATURES.map((f) => <div class="feature"><span class="emoji" aria-hidden="true">{f.emoji}</span><h3>{f.name}</h3><p>{f.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="container">
+      <div class="show">
+        <div>
+          <p class="kicker">Taking orders</p>
+          <h2>Fast enough for the rush.</h2>
+          <ul class="ticks">
+            <li><Icon name="Check" size={18} />Menu with photos and big buttons</li>
+            <li><Icon name="Check" size={18} />Choices and extras: salt and vinegar, sauces, sizes</li>
+            <li><Icon name="Check" size={18} />Cash keypad for quick cash payments</li>
+            <li><Icon name="Check" size={18} />Names and phone numbers for collection orders</li>
+            <li><Icon name="Check" size={18} />Edit or cancel an order; paid orders need the owner PIN</li>
+          </ul>
+        </div>
+        <Shot src="/shots/order.webp" alt="FryTill New Order screen" />
+      </div>
+      <div class="show flip">
+        <div>
+          <p class="kicker">Running the shop</p>
+          <h2>See the night at a glance.</h2>
+          <ul class="ticks">
+            <li><Icon name="Check" size={18} />Today's takings, orders and what's selling</li>
+            <li><Icon name="Check" size={18} />A busy-night forecast built from your own past sales</li>
+            <li><Icon name="Check" size={18} />End of Day with card and cash totals</li>
+            <li><Icon name="Check" size={18} />Monthly reports, VAT and an accountant spreadsheet</li>
+            <li><Icon name="Check" size={18} />Owner PIN: staff never see money or settings</li>
+          </ul>
+        </div>
+        <Shot src="/shots/home.webp" alt="FryTill owner dashboard" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid g2">
+      <div class="feature"><span class="badge"><Icon name="Tablet" size={24} /></span><h3>Works on what you have</h3><p>FryTill Android app on Android tablets and phones, or any browser on an iPad, iPhone or computer. Add more tills any time.</p></div>
+      <div class="feature"><span class="badge"><Icon name="ShieldCheck" size={24} /></span><h3>Safe and backed up</h3><p>Orders are saved on the device first and backed up to the cloud, stored in the UK. Every shop has its own secure login.</p></div>
+    </div>
+  </section>
+  <Closing />
+</Base>

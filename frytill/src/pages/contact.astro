@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import TrialForm from '../components/TrialForm.astro'
+import { SITE } from '../data/site'
+---
+<Base title="Contact" description="Contact the FryTill team.">
+  <section class="page-hero on-navy"><div class="container"><p class="kicker">Contact</p><h1>Talk to us.</h1><p class="lead">Questions about FryTill, or help with your till? Send us a message.</p></div></section>
+  <section class="section">
+    <div class="container split">
+      <TrialForm kind="contact" />
+      <aside class="side">
+        <h3>Other ways to reach us</h3>
+        <ul class="ticks">
+          <li><Icon name="Mail" size={18} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><Icon name="LogIn" size={18} />Already a FryTill shop? <a href={SITE.app}>Log in</a></li>
+          <li><Icon name="MapPin" size={18} />{SITE.address || SITE.town}</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

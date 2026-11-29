@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import Closing from '../components/Closing.astro'
+const items = [
+  ['WifiOff', 'No signal, no problem', 'Keep serving in a field or car park. Orders are saved on the tablet and sync when signal returns.'],
+  ['MapPin', 'Where you are tonight', 'Your order page shows where you are today and your next stop.'],
+  ['CalendarClock', 'Pre-orders before you arrive', 'Customers order ahead for your arrival time, so you know what to prepare.'],
+  ['CalendarDays', 'A weekly plan', 'Set stops and times for each day of the week once; change today with a tap.'],
+  ['TrendingUp', 'Know your best pitches', 'Every order records where you served it, so you can see which stops and nights do best.'],
+  ['Smartphone', 'Phone-sized till', 'FryTill works on a phone as well as a tablet, for tight serving hatches.'],
+]
+---
+<Base title="FryTill for vans" description="FryTill for fish and chip vans: works without signal, shows customers where you are, takes pre-orders and records every stop.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">For vans</p>
+    <h1>Made for a different pitch every night.</h1>
+    <p class="lead">Most tills assume a shop with steady Wi-Fi. FryTill was built with van owners, for car parks, village halls and patchy signal.</p>
+  </div></section>
+  <section class="section">
+    <div class="container grid g3">
+      {items.map(([i, t, d]) => <div class="feature"><span class="badge"><Icon name={i as any} size={24} /></span><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+  <Closing title="Take your van online." text="14 days free. We set up your menu and stops for you." />
+</Base>

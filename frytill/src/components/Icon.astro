@@ -1,0 +1,9 @@
+---
+// Line icons from the Lucide set, drawn inline (no icon font, no requests)
+import { icons } from 'lucide'
+interface Props { name: keyof typeof icons; size?: number; class?: string; stroke?: number }
+const { name, size = 24, class: cls = '', stroke = 1.75 } = Astro.props
+const node = (icons[name] ?? []) as [string, Record<string, string | number>][]
+const inner = node.map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('')
+---
+<svg class={`icon ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={inner} />

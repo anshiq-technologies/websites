@@ -1,0 +1,74 @@
+---
+// The project enquiry form from the business plan. Sends to /api/enquiry (saved, then emailed to us).
+import { SERVICES } from '../data/site'
+interface Props { kind: 'project' | 'contact' }
+const { kind } = Astro.props
+const countries = ['United Kingdom', 'Ireland', 'United States', 'Canada', 'Australia', 'India', 'Germany', 'France', 'Netherlands', 'Other']
+const businessTypes = ['Startup', 'Small business (under 50 people)', 'Medium business (50–250)', 'Large organisation', 'Charity or public sector', 'Other']
+---
+<form class="form" id="enquiry" data-kind={kind} novalidate>
+  <div class="row2">
+    <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="120" /></div>
+    <div class="field"><label for="email">Business email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+  </div>
+  {kind === 'project' ? (
+    <>
+      <div class="row2">
+        <div class="field"><label for="company">Company <span class="hint">(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="160" /></div>
+        <div class="field"><label for="country">Country</label><select id="country" name="country" required>{countries.map((c) => <option>{c}</option>)}</select></div>
+      </div>
+      <div class="field"><label for="businessType">Business type</label><select id="businessType" name="businessType">{businessTypes.map((c) => <option>{c}</option>)}</select></div>
+      <fieldset class="field">
+        <legend>Services you're interested in</legend>
+        <div class="checks">{SERVICES.map((s) => <label class="check"><input type="checkbox" name="services" value={s.name} />{s.name}</label>)}<label class="check"><input type="checkbox" name="services" value="FryTill" />FryTill</label></div>
+      </fieldset>
+      <div class="field"><label for="message">Tell us about the project</label><textarea id="message" name="message" required maxlength="5000" placeholder="What are you trying to fix or build? Who will use it? Any deadlines?"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="budget">Budget range <span class="hint">(optional)</span></label><select id="budget" name="budget"><option value="">Prefer not to say</option><option>Under £2,000</option><option>£2,000–£5,000</option><option>£5,000–£15,000</option><option>£15,000–£50,000</option><option>Over £50,000</option></select></div>
+        <div class="field"><label for="timeframe">Timeframe <span class="hint">(optional)</span></label><select id="timeframe" name="timeframe"><option value="">Not sure yet</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>Just exploring</option></select></div>
+      </div>
+      <div class="field"><label for="contactBy">Preferred contact method</label><select id="contactBy" name="contactBy"><option>Email</option><option>WhatsApp</option><option>Phone call</option></select></div>
+      <div class="field"><label for="phone">Phone or WhatsApp number <span class="hint">(only if you'd like a call or message)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+    </>
+  ) : (
+    <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000"></textarea></div>
+  )}
+  <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+  <label class="check"><input type="checkbox" name="consent" required /> <span>I agree that Anshiq Technologies may use these details to reply to my enquiry, as described in the <a href="/privacy-policy">privacy policy</a>.</span></label>
+  <div class="form-msg" role="status" aria-live="polite"></div>
+  <div><button class="btn btn-primary" type="submit">Send enquiry</button></div>
+</form>
+
+<script>
+  const form = document.getElementById('enquiry') as HTMLFormElement | null
+  if (form) {
+    const msg = form.querySelector('.form-msg') as HTMLElement
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement
+    const show = (ok: boolean, text: string) => { msg.className = `form-msg ${ok ? 'ok' : 'err'}`; msg.textContent = text }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const data = new FormData(form)
+      const missing = [...form.querySelectorAll<HTMLInputElement>('[required]')].filter((el) => (el.type === 'checkbox' ? !el.checked : !el.value.trim()))
+      if (missing.length) { show(false, 'Please fill in the highlighted fields and tick the privacy box.'); missing[0].focus(); missing.forEach((m) => m.setAttribute('aria-invalid', 'true')); return }
+      const email = String(data.get('email') ?? '')
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show(false, 'Please enter a valid email address.'); (form.querySelector('#email') as HTMLElement).focus(); return }
+      const body: Record<string, unknown> = Object.fromEntries([...data.entries()].filter(([k]) => k !== 'services' && k !== 'consent'))
+      body.services = data.getAll('services')
+      body.kind = form.dataset.kind
+      body.site = 'anshiq'
+      button.disabled = true
+      button.textContent = 'Sending…'
+      try {
+        const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        if (!r.ok) throw new Error()
+        form.reset()
+        show(true, 'Thank you. Your enquiry has been sent and we will reply by email.')
+      } catch {
+        show(false, 'Sorry, that did not send. Please email support@anshiq.co.uk instead.')
+      } finally {
+        button.disabled = false
+        button.textContent = 'Send enquiry'
+      }
+    })
+  }
+</script>

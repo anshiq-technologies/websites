@@ -1,0 +1,87 @@
+---
+import '../styles/global.css'
+import Icon from '../components/Icon.astro'
+import Seo from '../components/Seo.astro'
+import { SITE, SERVICES } from '../data/site'
+interface Props { title: string; description: string; image?: string; article?: { title: string; date: string } }
+const { title, description, image, article } = Astro.props
+const path = Astro.url.pathname
+const full = title === SITE.name ? `${SITE.name} | Software, automation and digital products` : `${title} | ${SITE.name}`
+const nav = [
+  ['/about', 'About'], ['/services', 'Services'], ['/solutions', 'Solutions'], ['/industries', 'Industries'],
+  ['/work', 'Work'], ['/insights', 'Insights'], ['/pricing', 'Pricing'], ['/contact', 'Contact'],
+]
+const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined)
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <Seo full={full} description={description} image={image} article={article} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/og/anshiq.png" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <meta name="theme-color" content="#0a1730" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="container head-row">
+      <a class="wordmark" href="/" aria-label="Anshiq Technologies, home"><b>ANSHI<i>Q</i></b><span>Technologies</span></a>
+      <nav class="main-nav" aria-label="Main">
+        {nav.map(([href, label]) => <a href={href} aria-current={cur(href)}>{label}</a>)}
+      </nav>
+      <a class="btn btn-primary head-cta" href="/start-a-project">Start a project</a>
+      <details class="menu">
+        <summary aria-label="Menu"><Icon name="Menu" /></summary>
+        <div class="menu-panel">
+          {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+          <a href="/start-a-project"><strong>Start a project</strong></a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="wordmark" href="/"><b>ANSHI<i>Q</i></b></a>
+          <p style="margin-top:14px; max-width: 34ch">{SITE.tagline} Practical software, automation and digital products for growing businesses.</p>
+          <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>{SERVICES.slice(0, 6).map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}<li><a href="/services">All services</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/about/mission-vision">Mission and values</a></li>
+            <li><a href="/about/our-approach">Our approach</a></li>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/insights">Insights</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="/start-a-project">Start a project</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="https://www.frytill.com">FryTill</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-legal">
+        <span>© {new Date().getFullYear()} {SITE.operator}. {SITE.address ? SITE.address : SITE.town}.</span>
+        <span><a href="/privacy-policy">Privacy</a> · <a href="/cookie-policy">Cookies</a> · <a href="/terms-and-conditions">Terms</a> · <a href="/accessibility">Accessibility</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

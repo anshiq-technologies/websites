@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro'
+interface Props { title?: string; text?: string }
+const { title = 'Ready for a calmer Friday night?', text = 'Try FryTill free for 14 days. We set up your menu for you. No card, no contract.' } = Astro.props
+---
+<section class="closing">
+  <div class="container row">
+    <div><h2>{title}</h2><p>{text}</p></div>
+    <a class="btn btn-navy" href="/free-trial">Start your free trial <Icon name="ArrowRight" size={18} /></a>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import Icon from '../../components/Icon.astro'
+import { SERVICES, type Service } from '../../data/site'
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }))
+}
+const { s } = Astro.props as { s: Service }
+const related = SERVICES.filter((x) => x.pillar === s.pillar && x.slug !== s.slug)
+---
+<Base title={s.name} description={s.short}>
+  <PageHero label={s.pillar} title={s.name} lead={s.short} crumbs={[['/services', 'Services'], [`/services/${s.slug}`, s.name]]} />
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <p class="lead" style="color:var(--ink)">{s.intro}</p>
+        <h2 style="font-size:1.6rem; margin-top:40px">What's included</h2>
+        <ul class="ticks">{s.what.map((w) => <li><Icon name="Check" size={18} />{w}</li>)}</ul>
+        <h2 style="font-size:1.6rem; margin-top:40px">How it works</h2>
+        <p>{s.how}</p>
+      </div>
+      <aside class="panel">
+        <span class="label">Typical outcomes</span>
+        <ul class="ticks">{s.outcomes.map((o) => <li><Icon name="ArrowUpRight" size={18} />{o}</li>)}</ul>
+        <a class="btn btn-primary" href="/start-a-project" style="margin-top:12px">Discuss your project</a>
+        <p class="muted" style="margin:14px 0 0; font-size:.92rem">See <a href="/pricing">pricing</a> for starting prices.</p>
+      </aside>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section alt">
+      <div class="container">
+        <span class="label">Related services</span>
+        <div class="grid g3" style="margin-top:20px">
+          {related.map((r) => <a class="card" href={`/services/${r.slug}`}><span class="emoji-box" aria-hidden="true">{r.emoji}</span><h3>{r.name}</h3><p style="margin:0">{r.short}</p></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>

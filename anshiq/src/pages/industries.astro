@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import CtaBand from '../components/CtaBand.astro'
+import Icon from '../components/Icon.astro'
+import { INDUSTRIES } from '../data/site'
+---
+<Base title="Industries" description="Sectors Anshiq Technologies works with, and the problems we help them solve.">
+  <PageHero label="Industries" title="Who we work with." lead="These are the sectors we focus on and the problems we help solve. Our own product began in hospitality and food." crumbs={[['/industries', 'Industries']]} />
+  <section class="section">
+    <div class="container" style="display:grid; gap:0; border-top:1px solid var(--line)">
+      {INDUSTRIES.map((i) => (
+        <article id={i.slug} class="pillar" style="grid-template-columns: 320px 1fr">
+          <div style="display:flex; gap:14px; align-items:flex-start"><span class="emoji-box" aria-hidden="true">{i.emoji}</span><h3 style="margin-top:8px">{i.name}</h3></div>
+          <div><p style="margin:0 0 8px"><strong>The challenge.</strong> <span class="muted">{i.need}</span></p><p style="margin:0"><strong>How we help.</strong> <span class="muted">{i.help}</span></p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

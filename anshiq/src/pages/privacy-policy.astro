@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import { SITE } from '../data/site'
+---
+<Base title="Privacy policy" description="How Anshiq Technologies collects, uses and protects personal data.">
+  <PageHero label="Legal" title="Privacy policy" lead="Last updated 29 November 2026." />
+  <section class="section"><div class="narrow prose">
+    <h2>Who we are</h2>
+    <p>This website is run by {SITE.operator} (“we”, “us”). We are the controller of the personal data described here. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.address ? `, ${SITE.address}` : ''}.</p>
+    <h2>What we collect</h2>
+    <p><strong>Enquiries.</strong> When you use our contact or project form, we collect your name, email, and anything else you choose to give us (company, country, phone number, budget, timeframe and your message).</p>
+    <p><strong>Emails.</strong> If you email us, we keep your message and contact details.</p>
+    <p><strong>Website visits.</strong> We do not use analytics, advertising or tracking cookies. Our hosting provider keeps short-lived technical logs (such as IP address and browser type) to run and protect the site.</p>
+    <h2>Why we use it and our lawful basis</h2>
+    <p>We use your details only to reply to your enquiry and, if you ask us to, to prepare a quote or proposal. Our lawful basis is taking steps at your request before entering into a contract, and our legitimate interest in responding to business enquiries. We never sell your data or use it for unrelated marketing.</p>
+    <h2>Who processes it for us</h2>
+    <ul>
+      <li>Vercel Inc. hosts this website and runs the form handler.</li>
+      <li>Supabase stores form enquiries in a database located in London, UK.</li>
+      <li>Zoho Corporation provides our email (UK data centre).</li>
+    </ul>
+    <p>Where a provider processes data outside the UK, it does so under appropriate safeguards such as the UK International Data Transfer Addendum or an adequacy decision.</p>
+    <h2>How long we keep it</h2>
+    <p>We keep enquiries and related emails for up to 12 months after our last contact, unless they lead to a contract, in which case we keep business records for as long as the law requires (usually six years).</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your data, object to how we use it, or ask us to restrict it. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If you are unhappy with our response, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+    <h2>Security</h2>
+    <p>Data is encrypted in transit, access is limited to the people who need it, and our accounts with these providers use strong passwords and two-factor authentication where available.</p>
+    <h2>FryTill</h2>
+    <p>Shops using FryTill and their customers are covered by the privacy information inside FryTill and on each shop's ordering page.</p>
+  </div></section>
+</Base>

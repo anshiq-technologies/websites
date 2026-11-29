@@ -1,0 +1,64 @@
+---
+import '../styles/global.css'
+import Icon from '../components/Icon.astro'
+import Seo from '../components/Seo.astro'
+import { SITE } from '../data/site'
+interface Props { title: string; description: string; image?: string; faq?: boolean }
+const { title, description, image, faq } = Astro.props
+const path = Astro.url.pathname
+const full = title === 'FryTill' ? 'FryTill | Till and online ordering for fish & chip shops and vans' : `${title} | FryTill`
+const nav = [['/features', 'Features'], ['/online-ordering', 'Online ordering'], ['/vans', 'For vans'], ['/pricing', 'Pricing'], ['/faq', 'FAQ']]
+const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined)
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <Seo full={full} description={description} image={image} faq={faq} />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <meta name="theme-color" content="#061c44" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="container head-row">
+      <a class="brand" href="/" aria-label="FryTill home"><img src="/img/frytill-logo.png" alt="" width="44" height="44" /><b>FryTill</b></a>
+      <nav class="main-nav" aria-label="Main">
+        {nav.map(([href, label]) => <a href={href} aria-current={cur(href)}>{label}</a>)}
+        <a class="login" href={SITE.app}>Log in</a>
+      </nav>
+      <a class="btn btn-gold head-cta" href="/free-trial">Start free trial</a>
+      <details class="menu">
+        <summary aria-label="Menu"><Icon name="Menu" /></summary>
+        <div class="menu-panel">
+          {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+          <a href="/about">About</a>
+          <a href={SITE.app}>Log in</a>
+          <a href="/free-trial"><strong>Start free trial</strong></a>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-foot">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="/"><img src="/img/frytill-logo.png" alt="" width="44" height="44" /><b>FryTill</b></a>
+          <p style="margin-top:14px; max-width:34ch">The till, kitchen screen and online ordering system made for UK fish &amp; chip shops and vans.</p>
+          <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        </div>
+        <div><h4>Product</h4><ul><li><a href="/features">Features</a></li><li><a href="/online-ordering">Online ordering</a></li><li><a href="/vans">For vans</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+        <div><h4>Help</h4><ul><li><a href="/faq">FAQ</a></li><li><a href="/contact">Contact</a></li><li><a href={SITE.app}>Shop log in</a></li><li><a href={`${SITE.app}/downloads/FryTill.apk`}>Android app</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="/about">About FryTill</a></li><li><a href="https://www.anshiq.co.uk">Anshiq Technologies</a></li></ul></div>
+      </div>
+      <div class="foot-legal">
+        <span>© {new Date().getFullYear()} {SITE.operator}. {SITE.address || SITE.town}.</span>
+        <span><a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a> · <a href="/terms">Terms</a> · <a href="/accessibility">Accessibility</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

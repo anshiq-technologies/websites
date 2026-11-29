@@ -1,0 +1,192 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import CtaBand from '../components/CtaBand.astro'
+import { SITE, PILLARS, SERVICES, SOLUTIONS, INDUSTRIES, PROCESS, FAQS, INSIGHTS } from '../data/site'
+const caps = [['Code', 'Software engineering'], ['Sparkles', 'Artificial intelligence'], ['Cloud', 'Cloud technology'], ['MonitorSmartphone', 'Digital experience'], ['ChartColumn', 'Business intelligence']]
+const why = [
+  ['Target', 'Business first', 'We start from the problem and the outcome you need, not from a favourite technology.'],
+  ['Puzzle', 'Tailored, not templated', 'Solutions shaped around how your business actually works.'],
+  ['Layers', 'Joined-up capability', 'Product, software, automation, cloud and data under one roof, so nothing falls between suppliers.'],
+  ['ShieldCheck', 'Quality and security', 'Code review, automated tests, backups and least-privilege access as standard.'],
+  ['Scaling', 'Built to grow', 'Architecture that starts simple and scales when you need it to.'],
+  ['Handshake', 'Partnership', 'Clear communication, honest advice and support after launch.'],
+]
+const stack = ['TypeScript', 'React', 'Astro', 'Node.js', 'PostgreSQL', 'Supabase', 'Android (Capacitor)', 'Vercel', 'Cloudflare', 'GitHub Actions', 'REST APIs', 'Progressive web apps']
+---
+<Base title={SITE.name} description="Anshiq Technologies designs and builds software, automation, cloud and data solutions for growing businesses. Makers of FryTill.">
+  <section class="hero on-dark">
+    <div class="container hero-grid">
+      <div>
+        <span class="label">{SITE.tagline}</span>
+        <h1>Transforming ideas into intelligent digital solutions.</h1>
+        <p class="lead">We help businesses design, build and improve the software they run on: products, automation, cloud and data, delivered with a clear process and a practical business focus.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/start-a-project">Start a project <Icon name="ArrowRight" size={18} /></a>
+          <a class="btn btn-outline" href="/services">Explore services</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="How a project starts">
+        <span class="label">How a project starts</span>
+        <ol>
+          <li><b>Free call</b><span>We listen and tell you honestly whether we can help.</span></li>
+          <li><b>Discovery</b><span>A short, fixed-price review: requirements, options, risks, cost.</span></li>
+          <li><b>Build in milestones</b><span>Working software you can try at every stage.</span></li>
+          <li><b>Support</b><span>We stay to maintain and improve it.</span></li>
+        </ol>
+        <a class="link-arrow" href="/about/our-approach">Our approach <Icon name="ArrowRight" size={16} /></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Capabilities">
+    <div class="container"><ul>{caps.map(([i, t]) => <li><Icon name={i as any} size={20} />{t}</li>)}</ul></div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="label">About Anshiq</span>
+        <h2>A technology partner from first idea to running system.</h2>
+        <p class="lead">Anshiq Technologies (pronounced “An-shee”) is a UK software studio. We turn business goals into dependable software, and we stay to improve it after launch.</p>
+        <a class="link-arrow" href="/about">More about us <Icon name="ArrowRight" size={16} /></a>
+      </div>
+      <div class="grid g2">
+        <div class="panel"><h3>Mission</h3><p class="muted" style="margin:0">Make dependable, useful technology practical for every growing business.</p></div>
+        <div class="panel"><h3>Vision</h3><p class="muted" style="margin:0">Businesses of every size running on software that fits them, not the other way round.</p></div>
+        <div class="panel"><h3>Values</h3><p class="muted" style="margin:0">Honesty, clarity, quality and respect for our clients' data.</p></div>
+        <div class="panel"><h3>Approach</h3><p class="muted" style="margin:0">Discover, design, develop, deliver and keep improving.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="label">Services</span><h2>Nine services, four ways we help.</h2></div>
+        <p class="muted">Start with the service you need today. Because we cover product, engineering, automation and data, we can carry the work through as it grows.</p>
+      </div>
+      <div class="pillars">
+        {PILLARS.map((p) => (
+          <div class="pillar">
+            <div><h3>{p.name}</h3><p class="muted" style="margin:0">{p.text}</p></div>
+            <ul>{SERVICES.filter((s) => s.pillar === p.name).map((s) => <li><a href={`/services/${s.slug}`}><Icon name={s.icon as any} size={18} />{s.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="label">Solutions</span><h2>Built around the problem, not the technology.</h2></div>
+        <p class="muted">Most projects combine several services. These are the outcomes we most often help businesses reach.</p>
+      </div>
+      <div class="grid g4">
+        {SOLUTIONS.map((s) => (
+          <a class="card" href={`/solutions/${s.slug}`}>
+            <span class="emoji-box" aria-hidden="true">{s.emoji}</span>
+            <h3>{s.name}</h3><p>{s.short}</p>
+            <span class="link-arrow">Learn more <Icon name="ArrowRight" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="label">Industries</span><h2>Who we work with.</h2></div>
+        <p class="muted">We focus on sectors where practical software makes an immediate difference. Our own product began in hospitality and food.</p>
+      </div>
+      <div class="grid g4">
+        {INDUSTRIES.map((i) => (
+          <a class="card" href={`/industries#${i.slug}`}>
+            <span class="emoji-box" aria-hidden="true">{i.emoji}</span>
+            <h3>{i.name}</h3><p style="margin:0">{i.need}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="label">Why Anshiq</span><h2>What working with us is like.</h2></div>
+        <p class="muted">Small, focused and direct. You speak to the people doing the work.</p>
+      </div>
+      <div class="grid g3">
+        {why.map(([i, t, d]) => <div class="card"><span class="icon-box"><Icon name={i as any} size={22} /></span><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark on-dark">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="label">How we work</span><h2>Discover. Design. Develop. Deliver and evolve.</h2></div>
+        <p class="muted">A clear process with a decision point at every stage, so scope, cost and quality never become surprises.</p>
+      </div>
+      <div class="steps">
+        {PROCESS.map((s) => <div class="step"><span class="n">{s.n}</span><h3>{s.name}</h3><p class="muted" style="margin:0">{s.text}</p><small>{s.out}</small></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container product">
+      <div>
+        <span class="label">Our work · Product</span>
+        <h2>FryTill: a till and online ordering system for fish &amp; chip shops and vans.</h2>
+        <p class="lead">Our own product, designed and built by Anshiq and used by fish and chip businesses. It shows the way we work: offline-first, mobile, cloud-synced and built with the people who use it.</p>
+        <ul class="ticks">
+          <li><Icon name="Check" size={18} />Tablet and phone till that keeps working without signal</li>
+          <li><Icon name="Check" size={18} />Kitchen screen, online ordering page and WhatsApp links</li>
+          <li><Icon name="Check" size={18} />Android app with Bluetooth receipt printing and automatic updates</li>
+        </ul>
+        <div style="display:flex; gap:20px; flex-wrap:wrap">
+          <a class="link-arrow" href="/work/frytill">Read about FryTill <Icon name="ArrowRight" size={16} /></a>
+          <a class="link-arrow" href="https://www.frytill.com">frytill.com <Icon name="ExternalLink" size={16} /></a>
+        </div>
+      </div>
+      <div class="duo"><div class="screen"><img src="/shots/home.webp" alt="FryTill dashboard showing a Friday evening's takings and waiting orders" loading="lazy" /></div><div class="phone"><img src="/shots/online.webp" alt="FryTill customer order page on a phone" loading="lazy" /></div></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="label">Technology</span><h2>Tools we use every day.</h2></div>
+        <p class="muted">A modern, proven stack. We only list what we actually build with.</p>
+      </div>
+      <ul class="ticks" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))">
+        {stack.map((t) => <li><Icon name="Dot" size={18} />{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="label">Insights</span><h2>Practical notes for business owners.</h2></div>
+        <p><a class="link-arrow" href="/insights">All insights <Icon name="ArrowRight" size={16} /></a></p>
+      </div>
+      <div class="grid g3">
+        {INSIGHTS.map((a) => <a class="card" href={`/insights/${a.slug}`}><span class="label" style="margin:0">Insight</span><h3>{a.title}</h3><p style="margin:0">{a.summary}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="narrow faq">
+      <span class="label">FAQs</span>
+      <h2>Common questions</h2>
+      {FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
