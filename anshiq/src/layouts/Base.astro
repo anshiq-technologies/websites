@@ -19,16 +19,16 @@ const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'p
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <Seo full={full} description={description} image={image} article={article} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/og/anshiq.png" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap.xml" />
-  <meta name="theme-color" content="#0a1730" />
+  <meta name="theme-color" content="#071a45" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="container head-row">
-      <a class="wordmark" href="/" aria-label="Anshiq Technologies, home"><b>ANSHI<i>Q</i></b><span>Technologies</span></a>
+      <a class="logo" href="/" aria-label="AnshiQ Technologies, home"><img src="/brand/logo-horizontal.png" alt="AnshiQ Technologies" width="217" height="46" /></a>
       <nav class="main-nav" aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={cur(href)}>{label}</a>)}
       </nav>
@@ -45,11 +45,12 @@ const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'p
 
   <main id="main"><slot /></main>
 
-  <footer class="site-foot">
+  <footer class="site-foot mesh on-dark">
+    <img class="watermark" src="/brand/anshiq-mark-white.png" alt="" aria-hidden="true" />
     <div class="container">
       <div class="foot-grid">
         <div>
-          <a class="wordmark" href="/"><b>ANSHI<i>Q</i></b></a>
+          <a class="logo" href="/"><img src="/brand/logo-horizontal-white.png" alt="AnshiQ Technologies" width="236" height="50" style="height:50px" /></a>
           <p style="margin-top:14px; max-width: 34ch">{SITE.tagline} Practical software, automation and digital products for growing businesses.</p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         </div>

@@ -2,11 +2,16 @@
   "name": "anshiq-site",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
   "dependencies": {
-    "astro": "5.13.5",
-    "@fontsource/ibm-plex-sans": "5.2.6",
+    "@fontsource-variable/sora": "^5.2.6",
     "@fontsource/ibm-plex-mono": "5.2.6",
+    "@fontsource/ibm-plex-sans": "5.2.6",
+    "astro": "5.13.5",
     "lucide": "0.542.0",
     "nodemailer": "7.0.6"
   }

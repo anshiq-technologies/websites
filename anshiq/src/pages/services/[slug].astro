@@ -34,7 +34,7 @@ const related = SERVICES.filter((x) => x.pillar === s.pillar && x.slug !== s.slu
       <div class="container">
         <span class="label">Related services</span>
         <div class="grid g3" style="margin-top:20px">
-          {related.map((r) => <a class="card" href={`/services/${r.slug}`}><span class="emoji-box" aria-hidden="true">{r.emoji}</span><h3>{r.name}</h3><p style="margin:0">{r.short}</p></a>)}
+          {related.map((r) => <a class="card" href={`/services/${r.slug}`}><span class="icon-box"><Icon name={r.icon as any} size={22} /></span><h3>{r.name}</h3><p style="margin:0">{r.short}</p></a>)}
         </div>
       </div>
     </section>

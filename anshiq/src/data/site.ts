@@ -2,7 +2,7 @@
 // Rule from the business plan: no invented clients, credentials, numbers or claims.
 
 export const SITE = {
-  name: 'Anshiq Technologies',
+  name: 'AnshiQ Technologies',
   tagline: 'Innovative Today. Intelligent Tomorrow.',
   email: 'support@anshiq.co.uk',
   url: 'https://www.anshiq.co.uk',

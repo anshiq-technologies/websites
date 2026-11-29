@@ -8,10 +8,10 @@ import { INDUSTRIES } from '../data/site'
 <Base title="Industries" description="Sectors Anshiq Technologies works with, and the problems we help them solve.">
   <PageHero label="Industries" title="Who we work with." lead="These are the sectors we focus on and the problems we help solve. Our own product began in hospitality and food." crumbs={[['/industries', 'Industries']]} />
   <section class="section">
-    <div class="container" style="display:grid; gap:0; border-top:1px solid var(--line)">
+    <div class="container">
       {INDUSTRIES.map((i) => (
-        <article id={i.slug} class="pillar" style="grid-template-columns: 320px 1fr">
-          <div style="display:flex; gap:14px; align-items:flex-start"><span class="emoji-box" aria-hidden="true">{i.emoji}</span><h3 style="margin-top:8px">{i.name}</h3></div>
+        <article id={i.slug} class="ind-row">
+          <div class="t"><span class="icon-box"><Icon name={i.icon as any} size={22} /></span><h3>{i.name}</h3></div>
           <div><p style="margin:0 0 8px"><strong>The challenge.</strong> <span class="muted">{i.need}</span></p><p style="margin:0"><strong>How we help.</strong> <span class="muted">{i.help}</span></p></div>
         </article>
       ))}

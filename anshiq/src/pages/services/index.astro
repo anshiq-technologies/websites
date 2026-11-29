@@ -14,7 +14,7 @@ import { PILLARS, SERVICES } from '../../data/site'
         <div class="grid g3">
           {SERVICES.filter((s) => s.pillar === p.name).map((s) => (
             <a class="card" href={`/services/${s.slug}`}>
-              <span class="emoji-box" aria-hidden="true">{s.emoji}</span>
+              <span class="icon-box"><Icon name={s.icon as any} size={22} /></span>
               <h3>{s.name}</h3><p>{s.short}</p>
               <span class="link-arrow">Learn more <Icon name="ArrowRight" size={16} /></span>
             </a>

@@ -2,7 +2,8 @@
 interface Props { label: string; title: string; lead?: string; crumbs?: [string, string][] }
 const { label, title, lead, crumbs = [] } = Astro.props
 ---
-<section class="page-hero on-dark">
+<section class="page-hero mesh on-dark">
+  <img class="watermark" src="/brand/anshiq-mark-white.png" alt="" aria-hidden="true" />
   <div class="container">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">
