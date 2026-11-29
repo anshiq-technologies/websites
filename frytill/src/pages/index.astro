@@ -18,7 +18,7 @@ const night = [
   <section class="hero on-navy">
     <div class="container">
       <p class="kicker">🐟 Made for UK fish &amp; chip shops and vans 🍟</p>
-      <h1>The till that keeps up with the Friday night queue.</h1>
+      <h1>The till that keeps up with the <span class="hl">Friday night</span> queue.</h1>
       <p class="lead">Take orders on any tablet or phone, send them straight to the fryer, and let customers order online for collection, with no commission. FryTill keeps working when the signal doesn't.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="/free-trial">Start your 14-day free trial <Icon name="ArrowRight" size={18} /></a>
@@ -30,7 +30,7 @@ const night = [
         <li><Icon name="Check" size={18} />No contract</li>
         <li><Icon name="Check" size={18} />No commission</li>
       </ul>
-      <div class="hero-shot"><Shot src="/shots/home.webp" alt="FryTill dashboard on a Friday evening: takings, orders and the waiting list" eager /></div>
+      <div class="hero-wrap"><span class="tag-float t1">£0 commission</span><span class="tag-float t2">📶 Works offline</span><span class="tag-float t3">✓ 14-day free trial</span><div class="hero-shot"><Shot src="/shots/home.webp" alt="FryTill dashboard on a Friday evening: takings, orders and the waiting list" eager /></div></div>
     </div>
   </section>
 
@@ -86,9 +86,36 @@ const night = [
         </div>
         <Shot src="/shots/waiting.webp" alt="FryTill waiting orders with due times and payment status" />
       </div>
+      <div class="show flip">
+        <div>
+          <p class="kicker">🖨️ Receipts</p>
+          <h2>Proper receipts in one tap.</h2>
+          <p class="lead">Print clear customer receipts on small Bluetooth receipt printers straight from the FryTill Android app, or send the receipt to the customer on WhatsApp.</p>
+          <ul class="ticks"><li><Icon name="Check" size={18} />58 mm and 80 mm receipt printers</li><li><Icon name="Check" size={18} />Your shop name, order number and prices in columns</li><li><Icon name="Check" size={18} />Your own thank-you message</li></ul>
+        </div>
+        <div class="receipt-wrap" aria-label="Example FryTill receipt for a demo shop">
+          <div class="receipt">
+            <div class="c big">DEMO FISH BAR</div>
+            <div class="c">High Street, Anytown</div>
+            <div class="rule"></div>
+            <div class="c big">ORDER 42</div>
+            <div class="c">Fri 27 Nov 2026 18:40</div>
+            <div class="rule"></div>
+            <div class="row"><span>2 x Cod &amp; Chips</span><span>£23.00</span></div>
+            <div class="row"><span>1 x Mushy Peas</span><span>£1.50</span></div>
+            <div class="row"><span>1 x Curry Sauce</span><span>£1.50</span></div>
+            <div class="rule"></div>
+            <div class="row tot"><span>TOTAL</span><span>£26.00</span></div>
+            <div>Paid by card</div>
+            <div class="rule"></div>
+            <div class="c">Thank you, see you soon!</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <svg class="wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#061c44"/></svg>
   <section class="section navy on-navy">
     <div class="container">
       <div class="head-center">
@@ -100,6 +127,7 @@ const night = [
       </ol>
     </div>
   </section>
+  <svg class="wave" style="background:var(--cream)" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 C360,60 1080,60 1440,0 L1440,0 L0,0 Z" fill="#061c44"/></svg>
 
   <section class="section cream">
     <div class="container">
