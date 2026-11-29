@@ -14,7 +14,7 @@ const night = [
   ['✅', '8:45 pm', 'End of Day', 'Takings, card and cash, best sellers. Done in a minute.'],
 ]
 ---
-<Base title="FryTill" description="FryTill is the till, kitchen screen and commission-free online ordering system made for UK fish and chip shops and vans. Works offline. From £39 a month, 14-day free trial.">
+<Base title="FryTill" description="FryTill is the till, kitchen screen and commission-free online ordering system made for UK fish and chip shops and vans. Works offline. From £49 a month, 14-day free trial.">
   <section class="hero on-navy">
     <div class="container">
       <p class="kicker">🐟 Made for UK fish &amp; chip shops and vans 🍟</p>
@@ -39,7 +39,7 @@ const night = [
       <div><b>£0</b><span>commission on online orders</span></div>
       <div><b>14 days</b><span>free trial, every feature</span></div>
       <div><b>📶 Offline</b><span>keeps working without signal</span></div>
-      <div><b>From £39</b><span>a month, cancel any time</span></div>
+      <div><b>From £49</b><span>a month, cancel any time</span></div>
     </div>
   </section>
 
@@ -73,6 +73,7 @@ const night = [
           <p class="kicker">🔥 At the fryer</p>
           <h2>Know exactly what to drop next.</h2>
           <p class="lead">Every order lands on the kitchen screen the moment it's taken. A running cook-now total tells the fryer how many cod, haddock and chips are needed right now.</p>
+          <p class="muted" style="font-size:.92rem">Included in the Professional plan.</p>
           <ul class="ticks"><li><Icon name="Check" size={18} />Big, clear text you can read from the range</li><li><Icon name="Check" size={18} />Longest-waiting orders highlighted</li><li><Icon name="Check" size={18} />Works on a spare phone or tablet</li></ul>
         </div>
         <Shot src="/shots/kitchen.webp" alt="FryTill kitchen screen showing cook-now totals and orders" />
@@ -141,6 +142,7 @@ const night = [
             <div><h3>FryTill</h3><div class="big">£0 per order</div></div>
           </div>
           <a class="btn btn-navy" href="/online-ordering">How online ordering works</a>
+          <p class="muted" style="margin-top:12px; font-size:.92rem">Included in the Business and Professional plans.</p>
         </div>
         <Shot phone src="/shots/online.webp" alt="A FryTill customer order page on a phone" />
       </div>
@@ -184,7 +186,7 @@ const night = [
         {PLANS.map((p) => (
           <div class={`plan ${p.popular ? 'popular' : ''}`}>
             {p.popular && <span class="tag">⭐ Most popular</span>}
-            <h3>{p.name}</h3><p class="for">{p.for}</p>
+            <h3>{p.name}</h3><p class="for"><strong>{p.tagline}</strong> {p.for}</p>
             <div><span class="price">£{p.monthly}</span> <span class="per">/ month</span></div>
             <p class="note">{p.tills}</p>
             <a class={`btn ${p.popular ? 'btn-navy' : 'btn-outline'}`} href={`/free-trial?plan=${p.id}`}>Start free trial</a>

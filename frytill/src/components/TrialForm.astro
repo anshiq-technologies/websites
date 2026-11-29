@@ -17,7 +17,7 @@ const { kind } = Astro.props
         <div class="field"><label for="businessType">Type of business</label><select id="businessType" name="businessType"><option>Fish and chip shop</option><option>Fish and chip van</option><option>Shop and van</option><option>Other takeaway</option></select></div>
         <div class="field"><label for="tills">How many tills?</label><select id="tills" name="tills"><option>1</option><option>2–3</option><option>4 or more</option><option>Not sure</option></select></div>
       </div>
-      <div class="field"><label for="plan">Plan you're interested in</label><select id="plan" name="plan"><option value="Not sure">Not sure yet</option><option value="Starter">Starter (£39 / month)</option><option value="Standard">Standard (£59 / month)</option><option value="Pro">Pro (£89 / month)</option></select></div>
+      <div class="field"><label for="plan">Plan you're interested in</label><select id="plan" name="plan"><option value="Not sure">Not sure yet</option><option value="Starter">Starter (£49 / month)</option><option value="Business">Business (£69 / month)</option><option value="Professional">Professional (£89 / month)</option></select></div>
       <div class="field"><label for="message">Anything we should know? <span class="hint">(optional)</span></label><textarea id="message" name="message" maxlength="3000" placeholder="For example: your current till, or when you'd like to start."></textarea></div>
     </>
   ) : (
@@ -33,7 +33,7 @@ const { kind } = Astro.props
   if (form) {
     const plan = new URLSearchParams(location.search).get('plan')
     const sel = form.querySelector('#plan') as HTMLSelectElement | null
-    if (plan && sel) sel.value = plan[0].toUpperCase() + plan.slice(1)
+    if (plan && sel) sel.value = ({ starter: 'Starter', standard: 'Business', pro: 'Professional' } as Record<string, string>)[plan] ?? 'Not sure'
     const msg = form.querySelector('.form-msg') as HTMLElement
     const button = form.querySelector('button[type=submit]') as HTMLButtonElement
     const label = button.textContent
