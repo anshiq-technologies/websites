@@ -33,11 +33,13 @@ export default async function handler(req, res) {
   recent.set(ip, [...hits, now])
 
   const row = { site, kind, ...e, services }
+  const KEY = process.env.SUPABASE_SERVICE_KEY || ''
   let saved = false
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/web_enquiries`, {
       method: 'POST',
-      headers: { apikey: process.env.SUPABASE_SERVICE_KEY, Authorization: `Bearer ${process.env.SUPABASE_SERVICE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      // new-style secret keys (sb_secret_...) go in apikey only; legacy service_role keys are JWTs and also go in Authorization
+      headers: { apikey: KEY, ...(KEY.startsWith('eyJ') ? { Authorization: `Bearer ${KEY}` } : {}), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify(row),
     })
     saved = r.ok
