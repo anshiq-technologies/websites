@@ -10,17 +10,20 @@ const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xznpftmmzpwbabqmcsus.s
 const SMTP_USER = process.env.SMTP_USER || 'support@anshiq.co.uk'
 
 const LIMITS = { name: 120, email: 200, company: 160, country: 60, businessType: 80, message: 5000, budget: 60, timeframe: 60, contactBy: 40, phone: 40, shop: 160, tills: 40, plan: 40 }
-const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, (c) => (c === '\n' ? '\n' : ' ')).trim().slice(0, max) : '')
+const clean = (v, max, multiline = false) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, (c) => (multiline && c === '\n' ? '\n' : ' ')).trim().slice(0, max) : '')
+// our own sites (and Vercel previews); a POST from any other website is refused
+const ownOrigin = (o) => { try { const h = new URL(o).hostname; return /(^|\.)(anshiq\.co\.uk|anshiq\.com|frytill\.com|frytill\.co\.uk)$/.test(h) || h.endsWith('.vercel.app') || h === 'localhost' } catch { return false } }
 const recent = new Map() // simple per-instance rate limit: 5 enquiries per address per 10 minutes
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' })
+  if (req.headers.origin && !ownOrigin(req.headers.origin)) return res.status(403).json({ error: 'Not allowed' })
   const b = typeof req.body === 'object' && req.body ? req.body : {}
   // bots fill the hidden field: pretend it worked
   if (b.website) return res.status(200).json({ ok: true })
 
   const e = {}
-  for (const [k, max] of Object.entries(LIMITS)) e[k] = clean(b[k], max)
+  for (const [k, max] of Object.entries(LIMITS)) e[k] = clean(b[k], max, k === 'message')
   const services = Array.isArray(b.services) ? b.services.slice(0, 12).map((s) => clean(s, 80)).filter(Boolean) : []
   const site = b.site === 'frytill' ? 'frytill' : 'anshiq'
   const kind = ['project', 'contact', 'trial'].includes(b.kind) ? b.kind : 'contact'
