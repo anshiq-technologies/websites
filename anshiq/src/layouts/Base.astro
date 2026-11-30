@@ -29,7 +29,7 @@ const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'p
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="container head-row">
-      <a class="logo" href="/" aria-label="AnshiQ Technologies, home"><img src="/brand/logo-horizontal.png" alt="AnshiQ Technologies" width="217" height="46" /></a>
+      <a class="logo" href="/" aria-label="AnshiQ Technologies, home"><img src="/brand/logo-horizontal.png" alt="AnshiQ Technologies" width="288" height="46" /></a>
       <nav class="main-nav" aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={cur(href)}>{label}</a>)}
       </nav>
@@ -51,7 +51,7 @@ const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'p
     <div class="container">
       <div class="foot-grid">
         <div>
-          <a class="logo" href="/"><img src="/brand/logo-horizontal-white.png" alt="AnshiQ Technologies" width="236" height="50" style="height:50px" /></a>
+          <a class="logo" href="/"><img src="/brand/logo-horizontal-white.png" alt="AnshiQ Technologies" width="312" height="50" style="height:50px" /></a>
           <p style="margin-top:14px; max-width: 34ch">{SITE.tagline} Practical software, automation and digital products for growing businesses.</p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         </div>
