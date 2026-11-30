@@ -13,7 +13,7 @@ const org = {
   name: SITE.name,
   url: SITE.url,
   email: SITE.email,
-  logo: `${SITE.url}/favicon.svg`,
+  logo: `${SITE.url}/brand/anshiq-logo-square.png`,
   image: `${SITE.url}/og/anshiq.png`,
   slogan: SITE.tagline,
   description: 'Software, automation, cloud and data services for growing businesses. Makers of FryTill.',
@@ -44,5 +44,6 @@ const art = article ? { '@context': 'https://schema.org', '@type': 'Article', he
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={img} />
 <script type="application/ld+json" set:html={JSON.stringify(org)} />
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['Anshiq Technologies', 'AnshiQ'], url: `${SITE.url}/` })} />
 {faq && <script type="application/ld+json" set:html={JSON.stringify(faq)} />}
 {art && <script type="application/ld+json" set:html={JSON.stringify(art)} />}

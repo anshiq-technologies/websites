@@ -5,7 +5,7 @@ interface Props { full: string; description: string; image?: string; faq?: boole
 const { full, description, image = '/og/frytill.png', faq = false } = Astro.props
 const url = new URL(Astro.url.pathname, SITE.url).href
 const img = new URL(image, SITE.url).href
-const org = { '@type': 'Organization', '@id': 'https://www.anshiq.co.uk/#org', name: 'Anshiq Technologies', url: 'https://www.anshiq.co.uk', email: SITE.email }
+const org = { '@type': 'Organization', '@id': 'https://www.anshiq.co.uk/#org', name: 'Anshiq Technologies', url: 'https://www.anshiq.co.uk', email: SITE.email, logo: 'https://www.anshiq.co.uk/brand/anshiq-logo-square.png' }
 const app = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -41,4 +41,5 @@ const faqLd = faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', main
 <meta name="twitter:image" content={img} />
 <link rel="apple-touch-icon" href="/img/frytill-logo.png" />
 <script type="application/ld+json" set:html={JSON.stringify(app)} />
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'FryTill', url: `${SITE.url}/`, publisher: { '@id': 'https://www.anshiq.co.uk/#org' } })} />
 {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
