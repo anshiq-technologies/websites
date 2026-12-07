@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import Shot from '../components/Shot.astro'
+import Closing from '../components/Closing.astro'
+import { FEATURES } from '../data/site'
+const grow = FEATURES.filter((f) => f.group === 'Grow your sales')
+---
+<Base title="Grow your sales" description="Meal deals, coupons, scratch to win, birthday treats, last fry and offers on WhatsApp: FryTill's order page and till help bring customers back, with no commission.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">Grow your sales</p>
+    <h1>Turn first-time customers into regulars.</h1>
+    <p class="lead">Your order page sells for you, and your best customers hear from you every week. Everything is worked out by FryTill, so the till and the receipt always add up.</p>
+  </div></section>
+
+  <section class="section">
+    <div class="container">
+      <div class="show">
+        <div>
+          <p class="kicker">On your order page</p>
+          <h2>"Make it a meal?" at just the right moment.</h2>
+          <p class="lead">When a customer adds a fish, your page offers the meal deal. Set up as many as you like, like a cod meal, a kids meal or a burger meal, and FryTill picks the best saving for the customer.</p>
+          <ul class="ticks">
+            <li><Icon name="Check" size={18} />The saving shows as its own line on the order</li>
+            <li><Icon name="Check" size={18} />A free drink when they spend a little more</li>
+            <li><Icon name="Check" size={18} />Coupons for money off or a free item</li>
+          </ul>
+        </div>
+        <div class="pair">
+          <Shot phone src="/shots/deals.webp" alt="Meal deal card on a FryTill order page" />
+          <Shot phone src="/shots/meal.webp" alt="FryTill order page asking 'Make your Cod a meal?'" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="container">
+      <div class="head-center"><p class="kicker">Everything included</p><h2>Ways to bring them back.</h2></div>
+      <div class="grid g3">
+        {grow.map((f) => <div class="feature"><span class="emoji" aria-hidden="true">{f.emoji}</span><h3>{f.name}</h3><p>{f.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="show flip">
+        <div>
+          <p class="kicker">Offers on WhatsApp, done properly</p>
+          <h2>Customers join themselves. You send in a few taps.</h2>
+          <p class="lead">Customers join your offers from your order page or a QR code at the van, so you have their permission. Send this week's offer from the till; every message includes how to stop.</p>
+          <ul class="ticks">
+            <li><Icon name="Check" size={18} />Never pre-ticked: customers choose to join</li>
+            <li><Icon name="Check" size={18} />One offer a week at most, reply STOP any time</li>
+            <li><Icon name="Check" size={18} />A reward for joining and a birthday treat, given at the van</li>
+          </ul>
+        </div>
+        <Shot src="/shots/customer.jpg" alt="FryTill customer page showing a customer who joined offers on WhatsApp (demo customer)" />
+      </div>
+    </div>
+  </section>
+
+  <Closing title="Bring your customers back." text="Try FryTill free for 14 days with every deal and offer switched on. We set up your menu for you. No card, no contract." />
+</Base>

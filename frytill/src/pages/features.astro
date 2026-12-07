@@ -4,17 +4,25 @@ import Icon from '../components/Icon.astro'
 import Shot from '../components/Shot.astro'
 import Closing from '../components/Closing.astro'
 import { FEATURES } from '../data/site'
+const groups = [...new Set(FEATURES.map((f) => f.group))]
 ---
-<Base title="Features" description="Every FryTill feature: fast till, kitchen screen, waiting list, online ordering, WhatsApp, offline working, receipt printing, owner area and reports.">
+<Base title="Features" description="Every FryTill feature: fast till, kitchen screen, online ordering and pre-orders, the AI order assistant, meal deals, coupons and offers, customers, reports and offline working.">
   <section class="page-hero on-navy"><div class="container">
     <p class="kicker">Features</p>
     <h1>Everything a chippy needs. Nothing it doesn't.</h1>
-    <p class="lead">One system for the counter, the fryer, the phone and online orders, on the tablets and phones you already have.</p>
+    <p class="lead">One system for the counter, the fryer, the phone, online orders and bringing customers back, on the tablets and phones you already have.</p>
   </div></section>
 
   <section class="section">
-    <div class="container grid g3">
-      {FEATURES.map((f) => <div class="feature"><span class="emoji" aria-hidden="true">{f.emoji}</span><h3>{f.name}</h3><p>{f.text}</p></div>)}
+    <div class="container">
+      {groups.map((g) => (
+        <div class="feat-group">
+          <h2>{g}</h2>
+          <div class="grid g3">
+            {FEATURES.filter((f) => f.group === g).map((f) => <div class="feature"><span class="emoji" aria-hidden="true">{f.emoji}</span><h3>{f.name}</h3><p>{f.text}</p></div>)}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 

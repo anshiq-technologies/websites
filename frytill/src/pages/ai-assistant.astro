@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import Closing from '../components/Closing.astro'
+import { FAQS } from '../data/site'
+const steps = [
+  ['MessageCircle', 'A customer messages you', 'On WhatsApp, by text, or in the chat on your order page.'],
+  ['Bot', 'The assistant takes the order', 'From your menu, at your prices, with the choices each item needs, the customer\'s name, number and collection time.'],
+  ['ClipboardCheck', 'The customer checks it', 'It shows the order with the total, including your deals, and asks them to reply YES.'],
+  ['ReceiptText', 'It lands in your till', 'With an order number, like any other order. The customer gets a confirmation with where to collect.'],
+]
+const faqs = FAQS.filter((f) => /assistant|Android phone/i.test(f.q))
+---
+<Base title="AI order assistant" description="The FryTill AI order assistant answers customers on WhatsApp, texts and your order page chat, takes the order from your menu and puts it in your till when they reply YES. Staff can step in any time.">
+  <section class="page-hero on-navy"><div class="container">
+    <p class="kicker">AI order assistant</p>
+    <h1>Orders answered while you fry.</h1>
+    <p class="lead">Customers message when you're busiest. The FryTill assistant replies straight away, takes their order from your menu and puts it in the till, so no order is missed and nobody has to stop frying to answer the phone.</p>
+    <div class="hero-actions"><a class="btn btn-gold" href="/free-trial">Try it free for 14 days <Icon name="ArrowRight" size={18} /></a></div>
+  </div></section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head-center"><p class="kicker">How it works</p><h2>From message to till in four steps.</h2></div>
+      <ol class="reasons r4">
+        {steps.map(([i, h, p], n) => <li><span class="r-icon"><Icon name={i as any} size={24} /></span><span class="r-no">{n + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="container">
+      <div class="show">
+        <div>
+          <p class="kicker">You stay in charge</p>
+          <h2>Every conversation on the till.</h2>
+          <p class="lead">A 🤖 button on every till screen shows the conversations, with a red number when a customer is waiting for a person. Anyone on the till can read and reply.</p>
+          <ul class="ticks">
+            <li><Icon name="Check" size={18} />Allergy and dietary questions always go to a person</li>
+            <li><Icon name="Check" size={18} />Complaints, big orders and anything unsure are passed to staff</li>
+            <li><Icon name="Check" size={18} />Nothing goes in the till until the customer replies YES</li>
+            <li><Icon name="Check" size={18} />Knows when you're open, closed or taking pre-orders</li>
+          </ul>
+        </div>
+        <div class="chat" aria-label="Example conversation where staff reply">
+          <div class="chat-head"><span class="chat-av">🍟</span><div><b>Your Fish Bar</b><small>Order by chat · automated assistant</small></div></div>
+          <div class="chat-body">
+            <p class="me">Is the batter gluten free?</p>
+            <p class="bot">Good question. I'll pass that to the team so they can check for you.</p>
+            <p class="bot staff"><b>Your Fish Bar team</b><br />Hi! Our batter has wheat, but we can do gluten-free fish on Tuesdays 🙂</p>
+          </div>
+          <p class="chat-cap">Example conversation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head-center"><p class="kicker">Where it answers</p><h2>Works with the phone you've got.</h2></div>
+      <div class="grid g3">
+        <div class="feature"><span class="emoji" aria-hidden="true">💬</span><h3>Your order page chat</h3><p>Works on any phone or computer. Customers tap "Chat to order" on your order page.</p></div>
+        <div class="feature"><span class="emoji" aria-hidden="true">📲</span><h3>WhatsApp and texts</h3><p>FryTill Link runs on an Android business phone and answers WhatsApp and text messages for you.</p></div>
+        <div class="feature"><span class="emoji" aria-hidden="true">🔗</span><h3>Business on an iPhone?</h3><p>Put your chat link in your WhatsApp Business away message. Customers tap it and order by chat, even when nobody checks the phone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="narrow faq">
+      <div class="head-center" style="margin-bottom:24px"><p class="kicker">Questions</p><h2>About the assistant</h2></div>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <Closing title="Let the assistant take the next order." text="Try FryTill free for 14 days with the assistant switched on. We set up your menu for you. No card, no contract." />
+</Base>

@@ -279,3 +279,60 @@ table.matrix { width: 100%; border-collapse: collapse; font-size: .97rem; }
 .foot-legal { border-top: 1px solid rgba(255,255,255,.12); margin-top: 44px; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: .88rem; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 2026-12 redesign: what FryTill does for the business ---------- */
+.reasons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.reasons li { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px 26px 26px; }
+.reasons .r-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--navy); color: var(--gold); display: grid; place-items: center; }
+.reasons .r-no { position: absolute; top: 22px; right: 24px; font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--cream-2); font-weight: 700; }
+.reasons h3 { margin: 18px 0 8px; font-size: 1.35rem; }
+.reasons p { margin: 0; color: var(--muted); }
+@media (max-width: 980px) { .reasons { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .reasons { grid-template-columns: 1fr; } }
+
+/* savings calculator */
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.calc-note { font-size: .92rem; max-width: 52ch; }
+.calc-box { background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: grid; gap: 16px; }
+.calc-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+.calc-out > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 2px; }
+.calc-out span { font-size: .85rem; color: var(--muted); }
+.calc-out b { font-family: var(--serif); font-size: 1.7rem; color: var(--navy-deep); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.calc-out .keep { background: var(--navy); border-color: var(--navy); }
+.calc-out .keep span { color: #c9d6ea; }
+.calc-out .keep b { color: var(--gold); }
+@media (max-width: 900px) { .calc { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 520px) { .calc-out { grid-template-columns: 1fr; } .calc-box { padding: 20px; } }
+
+/* example chat with the assistant */
+.chat { max-width: 420px; width: 100%; margin-inline: auto; background: #f5f1e6; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+.chat-head { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 12px; padding: 16px 18px; }
+.chat-av { width: 44px; height: 44px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font-size: 22px; flex: none; }
+.chat-head b { display: block; font-size: 1.05rem; }
+.chat-head small { color: #c9d6ea; font-size: .85rem; }
+.chat-body { padding: 18px; display: grid; gap: 10px; }
+.chat-body p { margin: 0; padding: 10px 14px; border-radius: 18px; font-size: .97rem; line-height: 1.45; max-width: 85%; }
+.chat-body .me { background: var(--navy); color: #fff; justify-self: end; border-bottom-right-radius: 6px; }
+.chat-body .bot { background: #fff; color: var(--ink); border-bottom-left-radius: 6px; }
+.chat-cap { margin: 0; padding: 0 18px 16px; font-size: .8rem; color: var(--muted); }
+
+/* two phone screenshots side by side */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.pair .phone-shot { max-width: 260px; }
+.pair .phone-shot:last-child { margin-top: 48px; }
+@media (max-width: 520px) { .pair { gap: 10px; } .pair .phone-frame { border-width: 6px; border-radius: 26px; } .pair .phone-shot:last-child { margin-top: 28px; } }
+
+/* six-step day timeline */
+.timeline.t6 { grid-template-columns: repeat(6, 1fr); }
+.timeline.t6 .bubble { font-family: var(--serif); font-weight: 700; color: var(--navy-deep); font-size: 1.5rem; }
+@media (max-width: 900px) { .timeline.t6 { grid-template-columns: 1fr; } }
+
+/* features page groups */
+.feat-group + .feat-group { margin-top: 64px; }
+.feat-group > h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 22px; }
+
+.reasons.r4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .reasons.r4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .reasons.r4 { grid-template-columns: 1fr; } }
+.chat-body .staff { background: #fff8dc; border: 2px solid var(--gold); }
+.chat-body .staff b { color: #8a5a00; font-size: .85rem; }
