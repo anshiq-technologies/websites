@@ -336,3 +336,13 @@ table.matrix { width: 100%; border-collapse: collapse; font-size: .97rem; }
 @media (max-width: 640px) { .reasons.r4 { grid-template-columns: 1fr; } }
 .chat-body .staff { background: #fff8dc; border: 2px solid var(--gold); }
 .chat-body .staff b { color: #8a5a00; font-size: .85rem; }
+
+/* apps vs FryTill comparison (savings section) */
+.vs { width: 100%; border-collapse: separate; border-spacing: 0; margin: 4px 0 14px; font-size: .97rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.vs th, .vs td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.vs tr:last-child th, .vs tr:last-child td { border-bottom: 0; }
+.vs thead th { background: var(--cream); font-family: var(--serif); color: var(--navy-deep); font-size: 1rem; }
+.vs tbody th { font-weight: 600; color: var(--muted); }
+.vs td:nth-child(2) { color: #8a1c1c; }
+.vs td:last-child, .vs thead th:last-child { background: #fff8dc; color: var(--navy-deep); font-weight: 700; }
+@media (max-width: 520px) { .vs { font-size: .88rem; } .vs th, .vs td { padding: 9px 10px; } }

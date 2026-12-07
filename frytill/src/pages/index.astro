@@ -53,18 +53,27 @@ const homeFaqs = FAQS.filter((f) => /AI assistant take|commission|internet|tomor
   <section class="section" id="savings">
     <div class="container calc">
       <div>
-        <p class="kicker">Online ordering, without the commission</p>
-        <h2>How much are delivery apps costing you?</h2>
-        <p class="lead">Type in your own numbers from your app statement. FryTill's Business plan, with online ordering, is one flat £{business.monthly} a month.</p>
-        <p class="muted calc-note">An example to check against your own statement. Apps may also charge other fees, and you'd still keep any customers who prefer the app.</p>
+        <p class="kicker">Stop paying commission</p>
+        <h2>The apps take a cut of every order. FryTill is one small flat fee.</h2>
+        <p class="lead">The busier you get, the more the apps take, often with fees on top. With FryTill you pay £{business.monthly} a month for online ordering, whether you take 50 orders or 500, and the money from every extra order stays with you.</p>
+        <table class="vs" aria-label="What delivery apps charge compared with FryTill">
+          <thead><tr><th></th><th>Big delivery apps</th><th>FryTill</th></tr></thead>
+          <tbody>
+            <tr><th>Each collection order</th><td>13–14% + VAT</td><td>£0</td></tr>
+            <tr><th>If the app delivers</th><td>30–35% + VAT</td><td>Collection only</td></tr>
+            <tr><th>To join</th><td>Sign-up fees on some apps</td><td>Free set-up</td></tr>
+            <tr><th>Each month</th><td>Grows with every order</td><td>£{business.monthly}, flat</td></tr>
+          </tbody>
+        </table>
+        <p class="muted calc-note">App rates are the UK rates the apps publish or that guides report (December 2026); yours may differ, so use your own statement in the calculator. We've only counted the commission, so with VAT and other fees you could keep even more.</p>
       </div>
       <form class="calc-box" aria-label="Savings calculator" onsubmit="return false">
         <div class="field"><label for="c-sales">Your online orders each week (£)</label><input id="c-sales" type="number" inputmode="decimal" min="0" step="50" value="1500" /></div>
         <div class="field"><label for="c-pct">The app's commission (%)</label><input id="c-pct" type="number" inputmode="decimal" min="0" max="60" step="1" value="14" /></div>
         <div class="calc-out" aria-live="polite">
-          <div><span>The app takes about</span><b id="c-app">£910</b><span>a month</span></div>
-          <div><span>FryTill Business</span><b>£{business.monthly}</b><span>a month, flat</span></div>
-          <div class="keep"><span>You could keep</span><b id="c-keep">£841</b><span>a month</span></div>
+          <div><span>Commission you pay now</span><b id="c-app">£910</b><span>every month</span></div>
+          <div><span>FryTill, all in</span><b>£{business.monthly}</b><span>a month, flat</span></div>
+          <div class="keep"><span>Back in your pocket</span><b id="c-keep">£841</b><span>every month</span></div>
         </div>
       </form>
     </div>
