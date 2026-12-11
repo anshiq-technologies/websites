@@ -33,6 +33,7 @@ const businessTypes = ['Startup', 'Small business (under 50 people)', 'Medium bu
   ) : (
     <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000"></textarea></div>
   )}
+  <input type="hidden" name="plan" id="plan" value="" />
   <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
   <label class="check"><input type="checkbox" name="consent" required /> <span>I agree that Anshiq Technologies may use these details to reply to my enquiry, as described in the <a href="/privacy-policy">privacy policy</a>.</span></label>
   <div class="form-msg" role="status" aria-live="polite"></div>
@@ -43,6 +44,13 @@ const businessTypes = ['Startup', 'Small business (under 50 people)', 'Medium bu
   const form = document.getElementById('enquiry') as HTMLFormElement | null
   if (form) {
     const msg = form.querySelector('.form-msg') as HTMLElement
+    // from a price on the pricing page (/contact?plan=...): say which plan it is about
+    const plan = (new URLSearchParams(location.search).get('plan') ?? '').slice(0, 40)
+    if (/^(AnshiQ Dine|AnshiQ Attendance|Website)[A-Za-z0-9 ]*$/.test(plan)) {
+      (form.querySelector('#plan') as HTMLInputElement).value = plan
+      const text = form.querySelector('#message') as HTMLTextAreaElement
+      if (!text.value) text.value = `I'd like to know more about ${plan}.`
+    }
     const button = form.querySelector('button[type=submit]') as HTMLButtonElement
     const show = (ok: boolean, text: string) => { msg.className = `form-msg ${ok ? 'ok' : 'err'}`; msg.textContent = text }
     form.addEventListener('submit', async (e) => {

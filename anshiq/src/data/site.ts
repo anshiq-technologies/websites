@@ -133,22 +133,70 @@ export const PROCESS = [
   { n: '04', name: 'Deliver and evolve', text: 'Tested, launched, documented and handed over, then improved from real use with ongoing support.', out: 'Live system, handover, support plan' },
 ]
 
+// Product prices (agreed 2026-12-11): per shop, per month. Not VAT registered, so no VAT is added.
+// `plan` is what the contact form tells us the visitor asked about (40 letters at most).
+export const DINE_PLANS = [
+  { name: 'Dine Till', plan: 'AnshiQ Dine Till', price: 49, best: 'For small cafés', text: 'Take orders and payments, and run your kitchen.', points: ['Till, made for tablets', 'Kitchen screen', 'Tables and floor plan', 'End of day takings'] },
+  { name: 'Dine Online', plan: 'AnshiQ Dine Online', price: 79, popular: true, best: 'For takeaways', text: 'Take orders from your own website, with no commission.', points: ['Everything in Dine Till', 'Your own ordering website', 'QR code ordering', 'Table bookings'] },
+  { name: 'Dine Complete', plan: 'AnshiQ Dine Complete', price: 129, best: 'For restaurants', text: 'The till, the website and the whole back office.', points: ['Everything in Dine Online', 'Stock and menu costs', 'Finance and reports', 'Food safety records', 'Customer rewards', 'Staff clock-in and rota, up to 25 staff'] },
+]
+export const DINE_TABLE: [string, (boolean | string)[]][] = [
+  ['Till and kitchen screen', [true, true, true]],
+  ['Tables and floor plan', [true, true, true]],
+  ['Your own ordering website', [false, true, true]],
+  ['QR code ordering', [false, true, true]],
+  ['Table bookings', [false, true, true]],
+  ['Stock and menu costs', [false, false, true]],
+  ['Finance and reports', [false, false, true]],
+  ['Food safety records', [false, false, true]],
+  ['Customer rewards', [false, false, true]],
+  ['Staff clock-in, rota and hours', ['Add from £19', 'Add from £19', 'Up to 25 staff']],
+]
+export const ATTENDANCE_PLANS = [
+  { staff: 'Up to 10 staff', price: 19 },
+  { staff: 'Up to 25 staff', price: 29 },
+  { staff: 'Up to 50 staff', price: 49 },
+]
+export const FRYTILL_PLANS = [['Starter', 49], ['Business', 69], ['Professional', 89]] as [string, number][]
+// Websites (agreed 2026-12-11): paid once, plus website care each month
+export const WEB_PLANS = [
+  { name: 'Starter website', plan: 'Website Starter', price: '£499', best: 'For small shops and trades', points: ['Up to 5 pages', 'Contact form', 'Works on every phone', 'Basic Google set-up'] },
+  { name: 'Business website', plan: 'Website Business', price: '£899', popular: true, best: 'For growing businesses', points: ['Up to 10 pages', 'Booking or quote forms', 'Photo gallery', 'Google Business Profile set-up'] },
+  { name: 'Online shop', plan: 'Website Online shop', price: '£1,500', from: true, best: 'For selling products online', points: ['Up to 50 products', 'Card payments', 'Order emails'] },
+  { name: 'Custom website', plan: 'Website Custom', price: '£3,000', from: true, best: 'For special features', points: ['Customer logins', 'Customer areas', 'Links to your other systems'] },
+]
+export const WEB_CARE = { price: '£25', hour: '£40', points: ['Hosting', 'Security updates', 'Backups', 'Up to 30 minutes of small changes'] }
+
+export const PRODUCTS = [
+  { name: 'AnshiQ Dine', href: '/products/anshiq-dine', icon: 'UtensilsCrossed', who: 'Restaurants, cafés and takeaways', text: 'A till, kitchen screen, ordering website and back office that work together.', price: 'From £49 a month' },
+  { name: 'AnshiQ Attendance', href: '/products/anshiq-attendance', icon: 'Clock', who: 'Any business with staff', text: 'Staff clock in on a phone or tablet, see their rota and ask for time off.', price: 'From £19 a month', soon: true },
+  { name: 'FryTill', href: '/work/frytill', icon: 'Truck', who: 'Fish and chip vans', text: 'A fast till that keeps working without internet, with online orders for collection.', price: 'From £49 a month' },
+  { name: 'Websites', href: '/websites', icon: 'Globe', who: 'Shops, trades and services', text: 'A website that looks right on every phone, and that we look after for you.', price: 'From £499' },
+]
+export const PRICE_FAQS = [
+  { q: 'Is there a set-up fee?', a: 'AnshiQ Dine is £149 once for each shop, which covers adding your menu and getting your tills ready. AnshiQ Attendance and FryTill set-up is free.' },
+  { q: 'Do you take commission on orders?', a: 'No. You pay the monthly price and nothing per order. Your card company still charges its own card fees.' },
+  { q: 'Is there a contract?', a: 'No. Plans run month to month and you can cancel any time.' },
+  { q: 'Do I need to buy a tablet or printer?', a: 'Tablets, printers and other equipment are not included. We can tell you what works before you buy anything.' },
+  { q: 'Is there VAT to pay?', a: 'No. We are not VAT registered, so no VAT is added to the prices on this page.' },
+  { q: 'I have more than one shop. How does it work?', a: 'Prices are for each shop. Tell us how many you have and we will give you one price in writing.' },
+]
+
 export const PRICING = [
   { name: 'Discovery and roadmap', from: '£1,000', unit: 'fixed fee', time: '1–3 weeks', text: 'Interviews, process review, requirements, options, risks and a prioritised roadmap. The best first step for anything larger.', points: ['Stakeholder interviews', 'Written requirements and options', 'Risks and estimate', 'Roadmap walkthrough'] },
   { name: 'Automation sprint', from: '£1,500', unit: 'fixed fee', time: '1–2 weeks', text: 'Map one workflow, pick the best automation, and build a pilot or a detailed plan with success measures.', points: ['Workflow map', 'Pilot or build plan', 'Time-saving estimate', 'Success measures'] },
-  { name: 'Website launch', from: '£3,000', unit: 'per project', time: '3–6 weeks', text: 'A professional website with content management, SEO foundations, accessibility and training.', points: ['Design and build', 'Content management', 'SEO and analytics foundations', 'Team training'] },
   { name: 'Data dashboard pilot', from: '£3,000', unit: 'per project', time: '2–4 weeks', text: 'One or two data sources, an agreed KPI model and a working dashboard.', points: ['KPI definitions', 'Data connections', 'Dashboard', 'Handover'] },
   { name: 'Custom platform or MVP', from: '£10,000', unit: 'milestone billing', time: 'scoped in discovery', text: 'A custom application or product built in milestones after paid discovery.', points: ['Paid discovery first', 'Milestone delivery', 'Tests and documentation', 'Source code ownership as agreed'] },
-  { name: 'Support and improvement', from: '£500', unit: 'per month', time: 'monthly', text: 'Agreed monthly hours for maintenance, monitoring, fixes and improvements.', points: ['Agreed response times', 'Monitoring and updates', 'Improvement backlog', 'Monthly report'] },
+  { name: 'Custom software support', from: '£500', unit: 'per month', time: 'monthly', text: 'Agreed monthly hours for maintenance, monitoring, fixes and improvements.', points: ['Agreed response times', 'Monitoring and updates', 'Improvement backlog', 'Monthly report'] },
 ]
 
 export const FAQS = [
-  { q: 'Do you work with small businesses?', a: 'Yes. Most of our work is with small and growing businesses. We keep scopes focused so projects stay affordable.' },
-  { q: 'How do projects start?', a: 'With a free call to understand what you need, then usually a paid discovery that produces a written scope, estimate and plan. You decide whether to continue.' },
-  { q: 'Do you give fixed prices?', a: 'For well-defined work, yes. For larger or less certain work we price in milestones after discovery, so you are never committing to a number based on guesswork.' },
-  { q: 'Who owns the software you build?', a: 'Ownership of new deliverables is agreed in writing before work starts. Usually you own what we build for you, apart from any third-party or pre-existing components.' },
-  { q: 'Can you support what you build?', a: 'Yes. We offer monthly support and improvement plans with agreed hours and response times.' },
-  { q: 'Do you work outside the UK?', a: 'We are based in the UK and work remotely, so we can work with clients elsewhere where time zones allow.' },
+  { q: 'Do you take commission on orders?', a: 'No. Our tills and ordering websites have one monthly price. Your card company still charges its own card fees.' },
+  { q: 'Is there a contract?', a: 'Our tills and staff apps run month to month and you can cancel any time. Websites and custom projects are agreed in writing first.' },
+  { q: 'Who looks after everything?', a: 'We do. We host it, keep it updated and fix problems. You keep your own web address, in your own account.' },
+  { q: 'I run a restaurant. Do I need to buy a website too?', a: 'No. An ordering website is already part of Dine Online and Dine Complete.' },
+  { q: 'Can you build something just for my business?', a: 'Yes. We start with a free call, then give you a written scope and price before any work starts.' },
+  { q: 'Who owns the software you build for me?', a: 'For custom projects, ownership is agreed in writing before work starts. Usually you own what we build for you, apart from any third-party or existing parts.' },
 ]
 
 export const INSIGHTS = [

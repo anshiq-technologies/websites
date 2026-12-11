@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro'
+import { PRODUCTS } from '../data/site'
+---
+<div class="offers">
+  {PRODUCTS.map((p) => (
+    <a class="offer" href={p.href}>
+      <div class="top"><Icon name={p.icon as any} size={30} />{p.soon && <span class="price-tag soon">Coming soon</span>}</div>
+      <h3>{p.name}</h3>
+      <p class="who">{p.who}</p>
+      <p>{p.text}</p>
+      <div class="foot"><span>{p.price}</span><Icon name="ArrowRight" size={18} /></div>
+    </a>
+  ))}
+</div>

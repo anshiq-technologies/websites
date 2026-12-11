@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import { DINE_PLANS } from '../../data/site'
+const features: [string, string][] = [
+  ['Till', 'Take eat-in, takeaway and delivery orders on a tablet. The screen stays still while you work, and only the menu and order scroll.'],
+  ['Kitchen screen', 'Orders go straight to the kitchen, with allergy notes next to the dish.'],
+  ['Tables and bookings', 'See which tables are free, busy or booked. Customers can book from your website.'],
+  ['Your ordering website', 'Customers order from you directly and the order lands on your till. We take no commission.'],
+  ['QR code ordering', 'Customers scan a code at the table and order from their phone.'],
+  ['Back office', 'Stock, menu costs, finance, reports, food safety records and customer rewards in one place.'],
+  ['Staff hours', 'Clock-in, rotas and hours for your team. Part of Dine Complete, or add it to any plan.'],
+]
+---
+<Base title="AnshiQ Dine" description="A till, kitchen screen, ordering website and back office for UK restaurants, cafés and takeaways. From £49 a month with no commission.">
+  <PageHero label="For restaurants, cafés and takeaways" title="AnshiQ Dine" lead="Your till, kitchen, website and back office, all working together. From £49 a month, with no commission." crumbs={[['/products', 'Products'], ['/products/anshiq-dine', 'AnshiQ Dine']]}>
+    <div class="hero-actions"><a class="btn btn-primary" href="/contact?plan=AnshiQ%20Dine#enquiry">Ask about Dine</a><a class="btn btn-outline" href="/pricing#dine">See prices</a></div>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <div class="tablet"><img src="/shots/dine-menu.webp" alt="AnshiQ Dine till on a tablet: an order for table 2 next to the mains menu" width="1600" height="987" /></div>
+      <p class="muted" style="margin-top:16px">The real AnshiQ Dine till, shown with a made-up café.</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <h2 style="margin-bottom:32px">What it does</h2>
+      {features.map(([t, d]) => <div class="feature"><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split" style="align-items:center">
+      <div>
+        <h2>Three plans</h2>
+        <p class="lead">Set-up is £149 once for each shop. No contract.</p>
+        <a class="btn btn-primary" href="/pricing#dine">Compare the plans</a>
+      </div>
+      <div class="staff-rows">{DINE_PLANS.map((p) => <div><span>{p.name}</span><b>£{p.price} <small>a month</small></b></div>)}</div>
+    </div>
+  </section>
+  <CtaBand label="AnshiQ Dine" title="See it with your menu." text="Tell us about your shop and we'll show you how it would work." href="/contact?plan=AnshiQ%20Dine#enquiry" button="Ask about Dine" />
+</Base>

@@ -2,165 +2,64 @@
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import CtaBand from '../components/CtaBand.astro'
-import { SITE, PILLARS, SERVICES, SOLUTIONS, INDUSTRIES, PROCESS, FAQS, INSIGHTS } from '../data/site'
-const caps: [string, string][] = [['Code', 'Software engineering'], ['Sparkles', 'Artificial intelligence'], ['Cloud', 'Cloud technology'], ['MonitorSmartphone', 'Digital experience'], ['ChartColumn', 'Business intelligence']]
-const tone = ['p-blue', 'p-cyan', 'p-violet', 'p-teal']
+import Offers from '../components/Offers.astro'
+import { SITE, FAQS } from '../data/site'
 const why: [string, string][] = [
-  ['Business first', 'We start from the problem and the result you need, not from a favourite technology.'],
-  ['One team, end to end', 'Product, software, automation, cloud and data under one roof, so nothing falls between suppliers.'],
-  ['Built to last', 'Code review, automated tests, backups and documentation as standard, so the work outlives launch day.'],
-  ['Honest and clear', 'Written scopes, visible progress and plain English. No invented promises.'],
+  ['We look after it', 'Hosting, updates, backups and fixes are our job. You run your business.'],
+  ['No commission', 'Our tills and ordering websites have one monthly price, however busy you get.'],
+  ['You keep your web address', 'It stays in your own account, so it always belongs to you.'],
+  ['Talk to the people who build it', 'When you ask a question, the answer comes from the team that made it.'],
 ]
-const stack = ['TypeScript', 'React', 'Astro', 'Node.js', 'PostgreSQL', 'Supabase', 'Android', 'Vercel', 'Cloudflare', 'GitHub Actions', 'REST APIs', 'PWA']
-const artTone = ['', 'v2', 'v3']
-const artIcon = ['ReceiptPoundSterling', 'WifiOff', 'Search']
 ---
-<Base title={SITE.name} description="AnshiQ Technologies designs and builds software, automation, cloud and data solutions for growing businesses. Makers of FryTill.">
+<Base title={SITE.name} description="Tills for restaurants and takeaways, staff clock-in, websites and custom software for small UK businesses. One clear price, no commission.">
   <section class="hero mesh on-dark">
     <img class="watermark" src="/brand/anshiq-mark-white.png" alt="" aria-hidden="true" />
     <div class="container hero-grid">
       <div>
-        <span class="label">{SITE.tagline}</span>
-        <h1>Transforming ideas into <span class="grad-text">intelligent digital solutions.</span></h1>
-        <p class="lead">We design, build and improve the software growing businesses run on: products, automation, cloud and data, delivered with a clear process and a practical business focus.</p>
+        <h1>Tills, websites and staff apps for small businesses.</h1>
+        <p class="lead">We build them, set them up and look after them. You get one clear price and no commission.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/start-a-project">Start a project <Icon name="ArrowRight" size={18} /></a>
-          <a class="btn btn-outline" href="/services">Explore services</a>
+          <a class="btn btn-primary" href="/pricing">See prices</a>
+          <a class="btn btn-outline" href="/contact">Ask us a question</a>
         </div>
-        <ul class="chips">
-          <li><Icon name="ShieldCheck" size={16} />Fixed quotes before work starts</li>
-          <li><Icon name="Rocket" size={16} />Makers of FryTill</li>
-          <li><Icon name="MapPin" size={16} />Based in the UK</li>
-        </ul>
       </div>
-      <div class="devices">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>frytill.co.uk</span></div>
-          <img src="/shots/home.webp" alt="FryTill, built by AnshiQ: dashboard on a busy Friday evening" width="1600" height="1000" />
-        </div>
-        <div class="device-phone"><img src="/shots/online.webp" alt="FryTill customer order page on a phone" /></div>
-        <div class="float-chip"><Icon name="Zap" size={22} /><span><b>Offline-first</b>software that keeps working</span></div>
-      </div>
+      <div class="tablet"><img src="/shots/dine-menu.webp" alt="AnshiQ Dine till on a tablet, taking an order for a table" width="1600" height="987" /></div>
     </div>
-  </section>
-
-  <section class="band" aria-label="Capabilities">
-    <div class="container"><ul>{caps.map(([i, t]) => <li><Icon name={i as any} size={20} />{t}</li>)}</ul></div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-head">
-        <div><span class="label">What we do</span><h2>Four ways we help your business grow.</h2></div>
-        <p class="lead" style="margin:0">Start with what you need today. Because we cover product, engineering, automation and data, we can carry the work through as it grows.</p>
-      </div>
-      <div class="pillar-grid">
-        {PILLARS.map((p, i) => (
-          <div class={`pillar-card ${tone[i]}`}>
-            <span class="num">0{i + 1}</span>
-            <h3>{p.name}</h3>
-            <p>{p.text}</p>
-            <ul>{SERVICES.filter((s) => s.pillar === p.name).map((s) => <li><a href={`/services/${s.slug}`}><span>{s.name}</span><Icon name="ArrowRight" size={18} /></a></li>)}</ul>
-          </div>
-        ))}
-      </div>
+      <h2>What do you need?</h2>
+      <p class="lead" style="margin-bottom:36px">Start with one and add another later.</p>
+      <Offers />
+      <p class="lead" style="margin:32px 0 0">Need something else? We also build <a href="/services">custom software</a>, from £1,000.</p>
     </div>
   </section>
 
   <section class="section alt">
-    <div class="container">
-      <div class="showcase mesh on-dark">
-        <img class="watermark" src="/brand/anshiq-mark-white.png" alt="" aria-hidden="true" />
-        <div>
-          <span class="label">Our work · Product</span>
-          <h2>FryTill: the till and online ordering system for fish &amp; chip shops.</h2>
-          <p class="lead">Our own product, designed and built by AnshiQ with the owners who use it. It shows how we work: mobile, offline-first, cloud-synced and fast to use under pressure.</p>
-          <div class="stats">
-            <div><b>Web, Android, iPad</b><span>one system on any device</span></div>
-            <div><b>Offline-first</b><span>keeps serving without signal</span></div>
-            <div><b>£0 commission</b><span>shops' own order pages</span></div>
-            <div><b>Self-updating</b><span>tested releases, no reinstalls</span></div>
-          </div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap">
-            <a class="btn btn-white" href="/work/frytill">Read the story <Icon name="ArrowRight" size={18} /></a>
-            <a class="btn btn-outline" href="https://www.frytill.com">Visit frytill.com</a>
-          </div>
-        </div>
-        <div class="duo">
-          <div class="screen"><img src="/shots/kitchen.webp" alt="FryTill kitchen screen with cook-now totals" loading="lazy" /></div>
-          <div class="phone"><img src="/shots/online.webp" alt="FryTill order page on a phone" loading="lazy" /></div>
-        </div>
+    <div class="container product">
+      <div>
+        <h2>One order, from the customer's phone to your kitchen.</h2>
+        <p class="lead">With AnshiQ Dine, orders from the till, the table and your own website all land in the same place.</p>
+        <a class="btn btn-primary" href="/products/anshiq-dine">See AnshiQ Dine</a>
       </div>
+      <div class="tablet"><img src="/shots/dine-tables.webp" alt="AnshiQ Dine till showing which tables are free and busy" width="1600" height="987" loading="lazy" /></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container why">
-      <div>
-        <span class="label">Why AnshiQ</span>
-        <h2>Small, senior and direct.</h2>
-        <p class="lead">You work with the people who design and build your software. No account managers in between, no hand-offs, no surprises on the invoice.</p>
-        <a class="btn btn-primary" href="/about/our-approach">How we work <Icon name="ArrowRight" size={18} /></a>
-      </div>
-      <div class="why-list">
-        {why.map(([t, d], i) => <div class="why-item"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section mesh on-dark">
-    <img class="watermark" src="/brand/anshiq-mark-white.png" alt="" aria-hidden="true" />
     <div class="container">
-      <div class="center-head"><span class="label">How we work</span><h2>Discover. Design. Develop. Deliver.</h2><p class="lead">A decision point at every stage, so scope, cost and quality never become surprises.</p></div>
-      <div class="steps">
-        {PROCESS.map((s) => <div class="step"><span class="n">{s.n}</span><h3>{s.name}</h3><p class="muted">{s.text}</p><small>{s.out}</small></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container split">
-      <div>
-        <span class="label">Solutions</span>
-        <h2>Built around outcomes.</h2>
-        <p class="lead">Most projects combine several services. These are the results we most often help businesses reach.</p>
-        <div class="grid g2" style="margin-top:28px">
-          {SOLUTIONS.map((s) => <a class="card" href={`/solutions/${s.slug}`}><span class="icon-box"><Icon name={s.icon as any} size={22} /></span><h3>{s.name}</h3><p style="margin:0">{s.short}</p></a>)}
-        </div>
-      </div>
-      <div>
-        <span class="label">Industries</span>
-        <h2>Who we work with.</h2>
-        <p class="lead">Sectors where practical software makes an immediate difference.</p>
-        <ul class="pills" style="margin-top:24px">
-          {INDUSTRIES.map((i) => <li><a href={`/industries#${i.slug}`}><span class="dot"></span>{i.name}</a></li>)}
-        </ul>
-        <div class="panel" style="margin-top:32px">
-          <span class="label">Technology we use</span>
-          <ul class="stack">{stack.map((t) => <li>{t}</li>)}</ul>
-        </div>
-      </div>
+      <h2 style="margin-bottom:32px">How we work with you</h2>
+      {why.map(([t, d]) => <div class="feature"><h3>{t}</h3><p>{d}</p></div>)}
     </div>
   </section>
 
   <section class="section alt">
-    <div class="container">
-      <div class="section-head">
-        <div><span class="label">Insights</span><h2>Practical notes for business owners.</h2></div>
-        <p><a class="link-arrow" href="/insights">All insights <Icon name="ArrowRight" size={16} /></a></p>
-      </div>
-      <div class="grid g3">
-        {INSIGHTS.map((a, i) => <a class="card" href={`/insights/${a.slug}`}><div class={`art ${artTone[i]}`}><Icon name={artIcon[i] as any} size={46} stroke={1.5} /></div><h3 style="margin-top:0">{a.title}</h3><p style="margin:0">{a.summary}</p></a>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
     <div class="narrow faq">
-      <div class="center-head" style="margin-bottom:24px"><span class="label">FAQs</span><h2>Common questions</h2></div>
+      <h2>Common questions</h2>
       {FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand label="Get in touch" title="Tell us about your business." text="We'll reply with honest advice and a clear price." href="/contact" button="Contact us" />
 </Base>

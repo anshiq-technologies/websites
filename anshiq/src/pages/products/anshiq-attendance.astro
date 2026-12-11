@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import { ATTENDANCE_PLANS } from '../../data/site'
+const features: [string, string][] = [
+  ['Clock in and out', 'Staff clock in and out themselves, so you know who is working today.'],
+  ['Rota', 'Make the rota once. Staff see their own shifts on their phone.'],
+  ['Time off', 'Staff ask for leave in the app and you say yes or no.'],
+  ['Fixing mistakes', 'Forgot to clock out? Staff send a correction and a manager approves it.'],
+  ['Timesheets', 'Hours added up and ready for payday.'],
+  ['Messages', 'Send a message to your team in one place.'],
+]
+---
+<Base title="AnshiQ Attendance" description="Staff clock-in, rotas, time off and timesheets for any business with a team. From £19 a month for the whole team.">
+  <PageHero label="For any business with staff" title="AnshiQ Attendance" lead="Clock-in, rotas, time off and timesheets. From £19 a month for the whole team, not per person." crumbs={[['/products', 'Products'], ['/products/anshiq-attendance', 'AnshiQ Attendance']]}>
+    <p style="margin:22px 0 0"><span class="price-tag soon">Coming soon</span></p>
+    <div class="hero-actions"><a class="btn btn-primary" href="/contact?plan=AnshiQ%20Attendance#enquiry">Tell me when it's ready</a><a class="btn btn-outline" href="/pricing#attendance">See prices</a></div>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <h2 style="margin-bottom:32px">What it does</h2>
+      {features.map(([t, d]) => <div class="feature"><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container split" style="align-items:center">
+      <div><h2>One price for the whole team</h2><p class="lead">Set-up is free. No contract, and you don't need our till.</p></div>
+      <div class="staff-rows">{ATTENDANCE_PLANS.map((p) => <div><span>{p.staff}</span><b>£{p.price} <small>a month</small></b></div>)}</div>
+    </div>
+  </section>
+  <CtaBand label="AnshiQ Attendance" title="Want to be one of the first?" text="Tell us how many staff you have and we'll contact you when it's ready." href="/contact?plan=AnshiQ%20Attendance#enquiry" button="Tell me when it's ready" />
+</Base>

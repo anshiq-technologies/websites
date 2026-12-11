@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import CtaBand from '../components/CtaBand.astro'
+import { WEB_PLANS, WEB_CARE } from '../data/site'
+const steps: [string, string][] = [
+  ['We talk', 'A free call about your business, your customers and what the website should do.'],
+  ['We agree a price', 'You get the pages, price and date in writing. You pay half to start.'],
+  ['We build it', 'You see it before anyone else does. Two rounds of changes are included.'],
+  ['It goes live', 'You pay the other half and we put it on your own web address.'],
+  ['We look after it', `For ${WEB_CARE.price} a month we host it, back it up, keep it safe and make small changes.`],
+]
+---
+<Base title="Websites" description="Websites for small UK businesses, from £499. Built for phones, with hosting and changes looked after for £25 a month.">
+  <PageHero label="For shops, trades and services" title="A website that brings customers to you." lead="From £499, and we look after it for £25 a month." crumbs={[['/websites', 'Websites']]}>
+    <div class="hero-actions"><a class="btn btn-primary" href="/contact?plan=Website#enquiry">Ask about a website</a><a class="btn btn-outline" href="/pricing#websites">See what's included</a></div>
+  </PageHero>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Pick a size</h2>
+        <p class="lead">Every website works on phones and is set up so Google can find it.</p>
+        <p class="muted">Run a restaurant or takeaway? <a href="/products/anshiq-dine">AnshiQ Dine</a> comes with an ordering website on its Online and Complete plans.</p>
+        <p class="muted">You buy your web address in your own account, so it always belongs to you.</p>
+      </div>
+      <div class="staff-rows">{WEB_PLANS.map((p) => <div><span>{p.name}<br /><small>{p.best}</small></span><b>{p.from && <small>from </small>}{p.price}</b></div>)}</div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <h2 style="margin-bottom:32px">How it works</h2>
+      {steps.map(([t, d]) => <div class="feature"><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+  <CtaBand label="Websites" title="Need a website?" text="Tell us about your business and we'll reply with a price." href="/contact?plan=Website#enquiry" button="Ask about a website" />
+</Base>

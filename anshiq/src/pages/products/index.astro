@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import Offers from '../../components/Offers.astro'
+---
+<Base title="Products" description="AnshiQ Dine for restaurants and takeaways, AnshiQ Attendance for staff hours, FryTill for fish and chip vans, and websites for small businesses.">
+  <PageHero label="Products" title="Pick what your business needs." lead="Start with one and add another later." crumbs={[['/products', 'Products']]} />
+  <section class="section"><div class="container"><Offers /></div></section>
+  <CtaBand label="Not sure?" title="Tell us about your business." text="We'll tell you which one fits, or if you don't need us yet." href="/contact" button="Contact us" />
+</Base>

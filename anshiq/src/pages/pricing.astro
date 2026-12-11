@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro'
 import PageHero from '../components/PageHero.astro'
 import CtaBand from '../components/CtaBand.astro'
 import Icon from '../components/Icon.astro'
-import { PRICING } from '../data/site'
+import { PRICING, DINE_PLANS, DINE_TABLE, ATTENDANCE_PLANS, FRYTILL_PLANS, PRICE_FAQS, WEB_PLANS, WEB_CARE } from '../data/site'
+const ask = (plan: string) => `/contact?plan=${encodeURIComponent(plan)}#enquiry`
 const principles = [
   ['MessagesSquare', 'Free first call', 'We talk through what you need and tell you honestly whether we are the right fit.'],
   ['FileText', 'Written quote', 'Scope, assumptions, deliverables, exclusions and price in writing before any work starts.'],
@@ -11,31 +12,126 @@ const principles = [
   ['GitPullRequest', 'Change control', 'Any change to scope, time or price is agreed in writing first.'],
 ]
 ---
-<Base title="Pricing" description="Starting prices for discovery, automation, websites, dashboards, custom platforms and support from Anshiq Technologies.">
-  <PageHero label="Pricing" title="Clear starting prices. Fixed quotes before work starts." lead="Every project is different, so these are starting prices. After a free call you get a written, fixed quote or a milestone plan, never a surprise invoice." crumbs={[['/pricing', 'Pricing']]} />
-  <section class="section">
-    <div class="container grid g3">
-      {PRICING.map((p) => (
-        <article class="price-card">
-          <h3 style="margin-bottom:14px">{p.name}</h3>
-          <span class="from">From</span>
-          <div><span class="amount">{p.from}</span> <span class="unit">{p.unit}</span></div>
-          <p class="meta">{p.time}</p>
-          <p class="muted">{p.text}</p>
-          <ul class="ticks">{p.points.map((x) => <li><Icon name="Check" size={18} />{x}</li>)}</ul>
-        </article>
-      ))}
-    </div>
-    <p class="container muted" style="margin-top:24px; font-size:.95rem">Prices are starting points in pounds sterling. Third-party costs such as licences, hosting and paid services are quoted separately.</p>
-  </section>
-  <section class="section alt">
+<Base title="Pricing" description="Monthly prices for AnshiQ Dine, AnshiQ Attendance and FryTill, with no contract and no commission, plus prices for websites and custom projects.">
+  <PageHero label="Pricing" title="Clear prices for everything we do." lead="No commission on your orders, and no VAT to add." crumbs={[['/pricing', 'Pricing']]}>
+    <nav class="price-jump" aria-label="Prices on this page">
+      <a href="#dine">AnshiQ Dine</a><a href="#attendance">AnshiQ Attendance</a><a href="#frytill">FryTill</a><a href="#websites">Websites</a><a href="#projects">Custom projects</a>
+    </nav>
+  </PageHero>
+
+  <section class="section price-section" id="dine">
     <div class="container">
-      <span class="label">How pricing works</span>
-      <h2>No guesswork, no surprises.</h2>
-      <div class="grid g4" style="margin-top:32px">
+      <h2>AnshiQ Dine</h2>
+      <p class="lead" style="margin-bottom:34px">The till, website and back office for restaurants, cafés and takeaways. Prices are for each shop, each month, with no contract.</p>
+      <div class="grid g3">
+        {DINE_PLANS.map((p) => (
+          <article class:list={['price-card', { popular: p.popular }]}>
+            <div class="card-top"><h3>{p.name}</h3>{p.popular && <span class="price-tag">Most popular</span>}</div>
+            <div><span class="amount">£{p.price}</span> <span class="unit">a month</span></div>
+            <p class="best">{p.best}</p>
+            <p class="muted">{p.text}</p>
+            <ul class="ticks">{p.points.map((x) => <li><Icon name="Check" size={18} />{x}</li>)}</ul>
+            <a class:list={['btn', p.popular ? 'btn-primary' : 'btn-outline']} href={ask(p.plan)}>Ask about {p.name}</a>
+          </article>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:22px">Set-up is £149 once for each shop. Tablets, printers and card fees are extra.</p>
+      <div class="price-table" tabindex="0" role="region" aria-label="Compare AnshiQ Dine plans">
+        <table>
+          <thead><tr><th scope="col">What's included</th>{DINE_PLANS.map((p) => <th scope="col">{p.name}</th>)}</tr></thead>
+          <tbody>
+            {DINE_TABLE.map(([name, cells]) => (
+              <tr><th scope="row">{name}</th>{cells.map((c) => <td>{c === true ? <><Icon name="Check" size={20} stroke={2.5} /><span class="sr">Yes</span></> : c === false ? <><span class="muted" aria-hidden="true">–</span><span class="sr">No</span></> : c}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt price-section" id="attendance">
+    <div class="container split" style="align-items:center">
+      <div>
+        <div class="price-head"><h2>AnshiQ Attendance</h2><span class="price-tag soon">Coming soon</span></div>
+        <p class="lead">Staff clock-in, rotas and hours for any business with a team. You don't need our till.</p>
+        <ul class="ticks">
+          <li><Icon name="Check" size={18} />One price for the whole team, not per person</li>
+          <li><Icon name="Check" size={18} />Free set-up</li>
+          <li><Icon name="Check" size={18} />Add it to Dine Till or Dine Online at the same price</li>
+        </ul>
+        <a class="btn btn-primary" style="margin-top:10px" href={ask('AnshiQ Attendance')}>Tell me when it's ready</a>
+      </div>
+      <div class="staff-rows">
+        {ATTENDANCE_PLANS.map((p) => <div><span>{p.staff}</span><b>£{p.price} <small>a month</small></b></div>)}
+        <p class="muted" style="margin:4px 0 0">More than 50 staff? <a href={ask('AnshiQ Attendance')}>Ask us for a price</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section price-section" id="frytill">
+    <div class="container split" style="align-items:center">
+      <div>
+        <h2>FryTill</h2>
+        <p class="lead">The till for fish and chip vans, with free set-up and a 14-day free trial.</p>
+        <a class="btn btn-outline" href="https://www.frytill.com/pricing">See FryTill plans</a>
+      </div>
+      <div class="staff-rows">
+        {FRYTILL_PLANS.map(([name, price]) => <div><span>{name}</span><b>£{price} <small>a month</small></b></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt price-section" id="websites">
+    <div class="container">
+      <h2>Websites</h2>
+      <p class="lead" style="margin-bottom:34px">Pay half to start and half before it goes live. Two rounds of changes are included.</p>
+      <div class="grid g4">
+        {WEB_PLANS.map((p) => (
+          <article class:list={['price-card', { popular: p.popular }]}>
+            <div class="card-top"><h3>{p.name}</h3></div>
+            <div>{p.from && <span class="unit">From </span>}<span class="amount">{p.price}</span></div>
+            <p class="best">{p.best}</p>
+            <ul class="ticks">{p.points.map((x) => <li><Icon name="Check" size={18} />{x}</li>)}</ul>
+            <a class:list={['btn', p.popular ? 'btn-primary' : 'btn-outline']} href={ask(p.plan)}>Ask about this</a>
+          </article>
+        ))}
+      </div>
+      <div class="care">
+        <div><h3>Website care: {WEB_CARE.price} a month</h3><p class="muted">We look after your website after it goes live. Bigger changes are {WEB_CARE.hour} an hour.</p></div>
+        <ul class="ticks">{WEB_CARE.points.map((x) => <li><Icon name="Check" size={18} />{x}</li>)}</ul>
+      </div>
+      <p class="muted" style="margin-top:22px">You buy your web address in your own account, so it always belongs to you. Restaurants: Dine Online and Dine Complete already include an ordering website.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow">
+      <h2>Questions about prices</h2>
+      <div class="faq">{PRICE_FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="section alt price-section" id="projects">
+    <div class="container">
+      <h2>Custom projects</h2>
+      <p class="lead" style="margin-bottom:34px">Need something built for you? These are starting prices. You get a written quote before any work starts.</p>
+      <div class="grid g3">
+        {PRICING.map((p) => (
+          <article class="price-card">
+            <h3 style="margin-bottom:14px">{p.name}</h3>
+            <span class="from">From</span>
+            <div><span class="amount">{p.from}</span> <span class="unit">{p.unit}</span></div>
+            <p class="meta">{p.time}</p>
+            <p class="muted">{p.text}</p>
+            <ul class="ticks">{p.points.map((x) => <li><Icon name="Check" size={18} />{x}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:24px; font-size:.95rem">Third-party costs such as licences, hosting and paid services are quoted separately.</p>
+      <h2 style="margin-top:72px">How projects are priced</h2>
+      <div class="grid g4" style="margin-top:28px">
         {principles.map(([i, t, d]) => <div class="card"><span class="icon-box"><Icon name={i as any} size={22} /></span><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
       </div>
-      <p style="margin-top:32px">Looking for FryTill pricing? <a href="https://www.frytill.com/pricing">See FryTill plans</a>.</p>
     </div>
   </section>
   <CtaBand title="Get a fixed quote." text="Tell us what you need and we'll come back with a clear scope and price." />

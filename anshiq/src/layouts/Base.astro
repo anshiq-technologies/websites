@@ -2,14 +2,14 @@
 import '../styles/global.css'
 import Icon from '../components/Icon.astro'
 import Seo from '../components/Seo.astro'
-import { SITE, SERVICES } from '../data/site'
+import { SITE } from '../data/site'
 interface Props { title: string; description: string; image?: string; article?: { title: string; date: string } }
 const { title, description, image, article } = Astro.props
 const path = Astro.url.pathname
-const full = title === SITE.name ? `${SITE.name} | Software, automation and digital products` : `${title} | ${SITE.name}`
+const full = title === SITE.name ? `${SITE.name} | Tills, websites and software for small businesses` : `${title} | ${SITE.name}`
 const nav = [
-  ['/about', 'About'], ['/services', 'Services'], ['/solutions', 'Solutions'], ['/industries', 'Industries'],
-  ['/work', 'Work'], ['/insights', 'Insights'], ['/pricing', 'Pricing'], ['/contact', 'Contact'],
+  ['/products', 'Products'], ['/websites', 'Websites'], ['/services', 'Custom software'],
+  ['/pricing', 'Pricing'], ['/about', 'About'], ['/contact', 'Contact'],
 ]
 const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined)
 ---
@@ -33,12 +33,12 @@ const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'p
       <nav class="main-nav" aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={cur(href)}>{label}</a>)}
       </nav>
-      <a class="btn btn-primary head-cta" href="/start-a-project">Start a project</a>
+      <a class="btn btn-primary head-cta" href="/pricing">See prices</a>
       <details class="menu">
         <summary aria-label="Menu"><Icon name="Menu" /></summary>
         <div class="menu-panel">
           {nav.map(([href, label]) => <a href={href}>{label}</a>)}
-          <a href="/start-a-project"><strong>Start a project</strong></a>
+          <a href="/start-a-project"><strong>Start a custom project</strong></a>
         </div>
       </details>
     </div>
@@ -52,30 +52,36 @@ const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'p
       <div class="foot-grid">
         <div>
           <a class="logo" href="/"><img src="/brand/logo-horizontal-white.png" alt="AnshiQ Technologies" width="312" height="50" style="height:50px" /></a>
-          <p style="margin-top:14px; max-width: 34ch">{SITE.tagline} Practical software, automation and digital products for growing businesses.</p>
+          <p style="margin-top:14px; max-width: 34ch">{SITE.tagline} Tills, websites and software for small businesses.</p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         </div>
         <div>
-          <h4>Services</h4>
-          <ul>{SERVICES.slice(0, 6).map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}<li><a href="/services">All services</a></li></ul>
+          <h4>What we offer</h4>
+          <ul>
+            <li><a href="/products/anshiq-dine">AnshiQ Dine</a></li>
+            <li><a href="/products/anshiq-attendance">AnshiQ Attendance</a></li>
+            <li><a href="https://www.frytill.com">FryTill</a></li>
+            <li><a href="/websites">Websites</a></li>
+            <li><a href="/services">Custom software</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+          </ul>
         </div>
         <div>
           <h4>Company</h4>
           <ul>
             <li><a href="/about">About</a></li>
-            <li><a href="/about/mission-vision">Mission and values</a></li>
             <li><a href="/about/our-approach">Our approach</a></li>
-            <li><a href="/work">Work</a></li>
+            <li><a href="/solutions">Solutions</a></li>
+            <li><a href="/industries">Industries</a></li>
+            <li><a href="/work">Our work</a></li>
             <li><a href="/insights">Insights</a></li>
-            <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
         <div>
           <h4>Get in touch</h4>
           <ul>
-            <li><a href="/start-a-project">Start a project</a></li>
             <li><a href="/contact">Contact</a></li>
-            <li><a href="https://www.frytill.com">FryTill</a></li>
+            <li><a href="/start-a-project">Start a project</a></li>
           </ul>
         </div>
       </div>
