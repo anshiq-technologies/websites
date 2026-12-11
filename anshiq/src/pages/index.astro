@@ -1,65 +1,114 @@
 ---
 import Base from '../layouts/Base.astro'
-import Icon from '../components/Icon.astro'
-import CtaBand from '../components/CtaBand.astro'
-import Offers from '../components/Offers.astro'
+import Street from '../components/Street.astro'
 import { SITE, FAQS } from '../data/site'
-const why: [string, string][] = [
-  ['We look after it', 'Hosting, updates, backups and fixes are our job. You run your business.'],
-  ['No commission', 'Our tills and ordering websites have one monthly price, however busy you get.'],
-  ['You keep your web address', 'It stays in your own account, so it always belongs to you.'],
-  ['Talk to the people who build it', 'When you ask a question, the answer comes from the team that made it.'],
+// under the street, in the same order as the shops
+const shops: [string, string, string, string][] = [
+  ['Restaurants and cafés', 'Till, kitchen screen and online orders', 'From £49 a month', '/products/anshiq-dine'],
+  ['Shops and services', 'A website customers can find', 'From £499', '/websites'],
+  ['Fish and chip vans', 'A till that works without internet', 'From £49 a month', '/work/frytill'],
+  ['Any growing business', 'Custom apps, automation and reports', 'From £1,000', '/services'],
+]
+const services: [string, string, string, string][] = [
+  ['Websites', 'Look good on every phone and get found on Google.', 'From £499', '/websites'],
+  ['Tills and ordering', 'Take orders in the shop and online, with no commission.', 'From £49 a month', '/products'],
+  ['Staff hours', 'Clock-in, rotas and hours ready for payday.', 'From £19 a month, coming soon', '/products/anshiq-attendance'],
+  ['Automation and AI', 'Let the computer do the typing and chasing.', 'From £1,500', '/services/ai-automation'],
+  ['Reports', 'See sales, costs and best sellers on one page.', 'From £3,000', '/services/data-analytics-bi'],
+  ['Apps and software', 'Something made just for your business.', 'Ask for a price', '/services/custom-software-development'],
 ]
 ---
-<Base title={SITE.name} description="Tills for restaurants and takeaways, staff clock-in, websites and custom software for small UK businesses. One clear price, no commission.">
-  <section class="hero mesh on-dark">
-    <img class="watermark" src="/brand/anshiq-mark-white.png" alt="" aria-hidden="true" />
-    <div class="container hero-grid">
-      <div>
-        <h1>Tills, websites and staff apps for small businesses.</h1>
-        <p class="lead">We build them, set them up and look after them. You get one clear price and no commission.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/pricing">See prices</a>
-          <a class="btn btn-outline" href="/contact">Ask us a question</a>
-        </div>
-      </div>
-      <div class="tablet"><img src="/shots/dine-menu.webp" alt="AnshiQ Dine till on a tablet, taking an order for a table" width="1600" height="987" /></div>
+<Base title={SITE.name} description="We build the technology behind small businesses: websites, tills, staff apps, automation and custom software. Clear prices, based in the UK.">
+  <section class="street">
+    <div class="container words">
+      <h1>We build the technology behind your business.</h1>
+      <p>Websites, tills, staff apps and custom software, built and looked after for you.</p>
+      <div class="go"><a class="btn blue" href="#what-we-do">See what we do</a><a class="btn line" href="/pricing">See prices</a></div>
+    </div>
+    <div class="scene"><Street /></div>
+  </section>
+
+  <section class="shops" aria-label="Who we help">
+    <div class="container">{shops.map(([a, b, c, h]) => <a href={h}><h2>{a}</h2><p>{b}</p><b>{c}</b></a>)}</div>
+  </section>
+
+  <section class="section do" id="what-we-do">
+    <div class="container">
+      <h2>What we do</h2>
+      <div class="do-grid">{services.map(([a, b, c, h]) => <a href={h}><h3>{a}</h3><p>{b}</p><b>{c}</b></a>)}</div>
+    </div>
+  </section>
+
+  <section class="section after">
+    <div class="container after-grid">
+      <div class="tablet"><img src="/shots/dine-menu.webp" alt="AnshiQ Dine till with an order for a table" width="1600" height="987" loading="lazy" /></div>
+      <div><h2>You run the shop. We look after the tech.</h2><p class="lead">We host it, update it, back it up and fix it. You get one clear price, with no commission on your orders.</p></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <h2>What do you need?</h2>
-      <p class="lead" style="margin-bottom:36px">Start with one and add another later.</p>
-      <Offers />
-      <p class="lead" style="margin:32px 0 0">Need something else? We also build <a href="/services">custom software</a>, from £1,000.</p>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container product">
-      <div>
-        <h2>One order, from the customer's phone to your kitchen.</h2>
-        <p class="lead">With AnshiQ Dine, orders from the till, the table and your own website all land in the same place.</p>
-        <a class="btn btn-primary" href="/products/anshiq-dine">See AnshiQ Dine</a>
-      </div>
-      <div class="tablet"><img src="/shots/dine-tables.webp" alt="AnshiQ Dine till showing which tables are free and busy" width="1600" height="987" loading="lazy" /></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <h2 style="margin-bottom:32px">How we work with you</h2>
-      {why.map(([t, d]) => <div class="feature"><h3>{t}</h3><p>{d}</p></div>)}
-    </div>
-  </section>
-
-  <section class="section alt">
     <div class="narrow faq">
       <h2>Common questions</h2>
       {FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>
 
-  <CtaBand label="Get in touch" title="Tell us about your business." text="We'll reply with honest advice and a clear price." href="/contact" button="Contact us" />
+  <section class="ask">
+    <div class="container"><div><h2>Tell us what you need.</h2><p>The first call is free, and you get a price in writing.</p></div><a class="btn" href="/contact">Contact us</a></div>
+  </section>
 </Base>
+
+<style>
+  .street { background: linear-gradient(#a6defd, #e2f5ff); overflow: hidden; }
+  .words { position: relative; z-index: 1; padding-top: 32px; text-align: center; }
+  .words h1 { max-width: 17ch; margin: 0 auto 16px; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.04; font-weight: 800; text-wrap: balance; }
+  .words p { max-width: 36em; margin: 0 auto 22px; font-size: 1.25rem; line-height: 1.5; color: #14305f; }
+  .go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .blue { background: var(--blue); color: #fff; }
+  .line { border-color: var(--navy); color: var(--navy); }
+  .scene { margin-top: -14px; }
+  .scene :global(svg) { display: block; width: 100%; max-width: none; height: clamp(360px, 34vw, 560px); }
+  .scene :global(.shop) { transition: transform .2s; }
+  .scene :global(.shop:hover) { transform: translateY(-6px); }
+  .scene :global(.van) { animation: drive 1.6s cubic-bezier(.2, .7, .2, 1) backwards; }
+  @keyframes drive { from { transform: translateX(-900px); } }
+
+  .shops { background: var(--navy); padding: 34px 0 40px; }
+  .shops .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .shops a { color: #fff; text-decoration: none; }
+  .shops h2 { color: #fff; font-size: 1.3rem; line-height: 1.25; margin: 0; }
+  .shops a:hover h2, .do-grid a:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
+  .shops p { margin: 6px 0 8px; color: #c9d6f2; line-height: 1.45; }
+  .shops b { font-weight: 600; color: #ffc93c; }
+
+  .do h2 { margin-bottom: 40px; }
+  .do { scroll-margin-top: 76px; }
+  .do-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 48px; }
+  .do-grid a { padding-top: 18px; border-top: 3px solid var(--navy); color: var(--slate); text-decoration: none; }
+  .do-grid h3 { font-size: 1.55rem; margin: 0; }
+  .do-grid p { margin: 8px 0 12px; }
+  .do-grid b { color: var(--blue); font-weight: 600; }
+
+  .after { background: #e2f5ff; }
+  .after-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .after .lead { color: #33456a; margin: 0; }
+
+  .ask { background: #ffc93c; color: var(--navy); padding: 72px 0; }
+  .ask .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+  .ask h2 { margin: 0 0 8px; }
+  .ask p { margin: 0; font-size: 1.2rem; }
+  .ask .btn { background: var(--navy); color: #fff; }
+
+  @media (max-width: 900px) { .shops .container, .do-grid { grid-template-columns: 1fr 1fr; } .after-grid { grid-template-columns: 1fr; gap: 34px; } }
+  @media (max-width: 640px) {
+    .words { padding-top: 30px; }
+    .words p { font-size: 1.12rem; }
+    /* on a phone the street slides sideways with a finger */
+    .scene { overflow-x: auto; scrollbar-width: none; }
+    .scene::-webkit-scrollbar { display: none; }
+    .scene :global(svg) { width: 890px; height: 299px; }
+    .do-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 440px) { .shops .container { grid-template-columns: 1fr; gap: 22px; } }
+  @media (prefers-reduced-motion: reduce) { .scene :global(.van) { animation: none; } }
+</style>
