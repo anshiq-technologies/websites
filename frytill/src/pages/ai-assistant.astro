@@ -4,14 +4,14 @@ import Icon from '../components/Icon.astro'
 import Closing from '../components/Closing.astro'
 import { FAQS } from '../data/site'
 const steps = [
-  ['MessageCircle', 'A customer messages you', 'On WhatsApp, by text, or in the chat on your order page.'],
+  ['MessageCircle', 'A customer messages you', 'In the chat on your order page, or from the chat link you share on WhatsApp.'],
   ['Bot', 'The assistant takes the order', 'From your menu, at your prices, with the choices each item needs, the customer\'s name, number and collection time.'],
   ['ClipboardCheck', 'The customer checks it', 'It shows the order with the total, including your deals, and asks them to reply YES.'],
   ['ReceiptText', 'It lands in your till', 'With an order number, like any other order. The customer gets a confirmation with where to collect.'],
 ]
-const faqs = FAQS.filter((f) => /assistant|Android phone/i.test(f.q))
+const faqs = FAQS.filter((f) => /assistant/i.test(f.q))
 ---
-<Base title="AI order assistant" description="The FryTill AI order assistant answers customers on WhatsApp, texts and your order page chat, takes the order from your menu and puts it in your till when they reply YES. Staff can step in any time.">
+<Base title="AI order assistant" description="The FryTill AI order assistant answers customers in your order page chat, takes the order from your menu and puts it in your till when they reply YES. Staff can step in any time.">
   <section class="page-hero on-navy"><div class="container">
     <p class="kicker">AI order assistant</p>
     <h1>Orders answered while you fry.</h1>
@@ -58,10 +58,9 @@ const faqs = FAQS.filter((f) => /assistant|Android phone/i.test(f.q))
   <section class="section">
     <div class="container">
       <div class="head-center"><p class="kicker">Where it answers</p><h2>Works with the phone you've got.</h2></div>
-      <div class="grid g3">
+      <div class="grid g2">
         <div class="feature"><span class="emoji" aria-hidden="true">💬</span><h3>Your order page chat</h3><p>Works on any phone or computer. Customers tap "Chat to order" on your order page.</p></div>
-        <div class="feature"><span class="emoji" aria-hidden="true">📲</span><h3>WhatsApp and texts</h3><p>FryTill Link runs on an Android business phone and answers WhatsApp and text messages for you.</p></div>
-        <div class="feature"><span class="emoji" aria-hidden="true">🔗</span><h3>Business on an iPhone?</h3><p>Put your chat link in your WhatsApp Business away message. Customers tap it and order by chat, even when nobody checks the phone.</p></div>
+        <div class="feature"><span class="emoji" aria-hidden="true">🔗</span><h3>Your WhatsApp customers</h3><p>Put your chat link in your WhatsApp Business away message. Customers tap it and order by chat, even when nobody checks the phone.</p></div>
       </div>
     </div>
   </section>

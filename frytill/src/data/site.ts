@@ -24,7 +24,7 @@ export const PLANS = [
   {
     id: 'pro', name: 'Professional', tagline: 'Manage your whole business.', monthly: 89, tills: 'Unlimited tills',
     for: 'Busy shops running till, kitchen and phone together',
-    features: ['Unlimited tills', 'Everything in Business', 'Kitchen screen with cook-now totals', 'Business phone Inbox: calls, texts and WhatsApp on the till', 'Reports, VAT and accountant spreadsheet', 'Customers list with order history', 'Busy-night forecast from your own sales', 'Priority support'],
+    features: ['Unlimited tills', 'Everything in Business', 'Kitchen screen with cook-now totals', 'Reports, VAT and accountant spreadsheet', 'Customers list with order history', 'Busy-night forecast from your own sales', 'Priority support'],
   },
 ]
 
@@ -38,7 +38,7 @@ export const ALL_PLANS = [
 // What FryTill does for a shop, in six parts (home page): the owner's problem, what FryTill does, the result
 export const REASONS = [
   { icon: 'BadgePercent', title: 'Keep every pound', text: 'Your own order page, QR code and WhatsApp link. One flat monthly price, never a cut of your orders.' },
-  { icon: 'MessageCircle', title: 'Never miss an order', text: 'The FryTill assistant answers WhatsApp, texts and chat while you fry, and puts the order straight into the till.' },
+  { icon: 'MessageCircle', title: 'Never miss an order', text: 'The FryTill assistant answers the chat on your order page while you fry, and puts the order straight into the till.' },
   { icon: 'Clock', title: 'Spread the rush', text: 'Customers pick a collection time, today or for your next stop. The waiting list stays in the order people expect.' },
   { icon: 'Repeat', title: 'Bring them back', text: 'Meal deals, coupons, scratch to win, birthday treats and offers on WhatsApp for customers who join.' },
   { icon: 'Flame', title: 'Fry the right amount', text: 'The kitchen screen shows how many cod, haddock and chips to drop now, and a forecast from your own sales.' },
@@ -50,7 +50,7 @@ export const DAY = [
   ['11:00', 'Pre-orders come in', 'Customers order for tonight from your page or the chat. They wait on the till for later.'],
   ['2:00 pm', 'Send today\'s offer', 'A few taps sends this week\'s offer to the customers who joined your offers on WhatsApp.'],
   ['4:30 pm', 'Open for today', 'Tap Open and say where you are. Your order page goes live with your stop and times.'],
-  ['5:15 pm', 'Messages answered', 'The assistant replies on WhatsApp and chat, shows the order, and the customer says YES.'],
+  ['5:15 pm', 'Messages answered', 'The assistant replies in your order page chat, shows the order, and the customer says YES.'],
   ['6:30 pm', 'The rush', 'The fryer sees cook-now totals. The counter sees who is next and who has paid.'],
   ['9:00 pm', 'End of Day', 'Takings in a minute. Tomorrow\'s pre-orders are already waiting.'],
 ]
@@ -68,7 +68,7 @@ export const FEATURES = [
   { group: 'Online orders', icon: 'QrCode', emoji: '🔳', name: 'QR posters and stickers', text: 'Print your QR poster and counter stickers, and share your link on WhatsApp and Facebook.' },
   { group: 'Online orders', icon: 'Palette', emoji: '🎨', name: 'Page themes', text: 'Pick the look of your order page, including a chalkboard theme, with your own cover photo.' },
   // assistant
-  { group: 'AI assistant', icon: 'Bot', emoji: '🤖', name: 'Order assistant', text: 'Answers customers on WhatsApp, texts and your order page chat, takes the order from your menu, and asks them to reply YES.' },
+  { group: 'AI assistant', icon: 'Bot', emoji: '🤖', name: 'Order assistant', text: 'Answers customers in your order page chat, takes the order from your menu, and asks them to reply YES.' },
   { group: 'AI assistant', icon: 'MessagesSquare', emoji: '💬', name: 'Staff can step in', text: 'Every conversation shows on the till. Anyone can reply, and allergy questions always go to a person.' },
   { group: 'AI assistant', icon: 'Link', emoji: '🔗', name: 'Chat link for WhatsApp', text: 'Put your chat link in your WhatsApp Business away message. Customers tap it and order by chat, even when nobody checks the phone.' },
   // grow sales
@@ -80,7 +80,6 @@ export const FEATURES = [
   { group: 'Grow your sales', icon: 'Moon', emoji: '🌙', name: 'Last fry', text: 'Near closing, take a percentage off chosen items until a time you set, so less goes to waste.' },
   // customers and business
   { group: 'Run the business', icon: 'Users', emoji: '👥', name: 'Customers', text: 'Regulars, new customers and those you haven\'t seen for a while, your own labels, notes, history, and "order their usual" in one tap.' },
-  { group: 'Run the business', icon: 'Phone', emoji: '📞', name: 'Business phone Inbox', text: 'Calls, texts and WhatsApp messages from your business phone appear on the till, with the caller\'s past orders.' },
   { group: 'Run the business', icon: 'ChartColumn', emoji: '📊', name: 'Reports and End of Day', text: 'Daily takings, card and cash, VAT, best sellers and a spreadsheet for your accountant.' },
   { group: 'Run the business', icon: 'TrendingUp', emoji: '📈', name: 'Busy-night forecast', text: 'How busy tonight is likely to be, worked out from your own past sales and today\'s pre-orders.' },
   { group: 'Run the business', icon: 'LockKeyhole', emoji: '🔒', name: 'Owner area', text: 'Staff take orders; takings, reports, End of Day and settings stay behind your owner PIN.' },
@@ -92,11 +91,11 @@ export const FAQS = [
   { q: 'What happens if the internet goes down?', a: 'You keep taking orders. FryTill saves them on the device and syncs as soon as the connection is back. Online ordering needs a connection for new online orders to arrive.' },
   { q: 'Does the AI assistant take orders by itself?', a: 'It takes the order from your menu, shows the customer the order with the total, and only puts it in the till when they reply YES. Allergy questions, complaints and anything it is unsure about go to a person, and staff can reply from the till at any time.' },
   { q: 'What does the AI assistant cost to run?', a: 'It uses your own AI account, which typically costs a fraction of a penny per conversation. You can try it during your free trial.' },
-  { q: 'Do I need an Android phone for the assistant?', a: 'Chat on your order page works with any phone. To answer WhatsApp and texts automatically, FryTill Link runs on an Android business phone. With an iPhone, put your chat link in your WhatsApp Business away message instead.' },
+  { q: 'Does the AI assistant work with WhatsApp?', a: 'Through your chat link. Put it in your WhatsApp Business away message: customers tap it and order by chat on your order page, on any phone. The assistant doesn\'t reply inside WhatsApp itself.' },
   { q: 'Can customers order for tomorrow?', a: 'Yes, if you switch it on. Customers can pre-order for your next planned stop, and those orders wait on the till until their day.' },
   { q: 'Do customers pay online?', a: 'Not at the moment. Customers order online for collection and pay when they collect, by cash or card.' },
   { q: 'Do you take a commission on online orders?', a: 'No. Online ordering is included in the Business and Professional plans for a flat monthly fee. Every penny of every order is yours.' },
-  { q: 'Which plan do I need?', a: 'Starter if you just need a reliable till. Business if you want customers to order online for collection. Professional if you also want the kitchen screen, the business phone Inbox and full reports.' },
+  { q: 'Which plan do I need?', a: 'Starter if you just need a reliable till. Business if you want customers to order online for collection. Professional if you also want the kitchen screen, your customers list and full reports.' },
   { q: 'Is there a contract?', a: 'No. Plans are monthly rolling and you can cancel any time.' },
   { q: 'Can my staff see the takings?', a: 'Only if you want them to. With an owner PIN set, staff can take and manage orders but can’t see money, reports or settings.' },
   { q: 'Will it work on my iPad?', a: 'Yes, in Safari or Chrome. Receipt printing on iPad goes through a printer app; one-tap printing is in the FryTill Android app.' },
